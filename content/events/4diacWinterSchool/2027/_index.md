@@ -10,7 +10,7 @@ date: 2026-11-04
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "./program", text: "Program"],[href: "./venue", text: "Venue"]]
+links: [[href: "./program", text: "Program"],[href: "./venue", text: "Venue"],[href: "./participation", text: "Participation"],[href: "./sponsorship", text: "Sponsorship"]]
 ---
 ## What to Expect?
 
@@ -41,7 +41,29 @@ For further information, including a campus map and travel recommendations, visi
 
 ## Registration
 
-Information on registration, participation fees, and accommodation will follow.
+Registration will open soon.
+
+For information on participation fees, registration deadlines, and preparation for the Winter School, please visit our [Participation page](participation/).
+
+## Our Sponsors
+
+We gratefully acknowledge the support of our sponsors, who help us make the 4days of Eclipse 4diac Winter School possible and keep participation fees affordable.
+
+{{< events/sponsors year="2027" event="4diacWinterSchool" source="gold" title="Gold Sponsors" 
+    headerClass="sponsor-level-heading"
+    itemClass="sponsor-logo"
+    displayBecomeSponsor="false" 
+    useMax="false" >}}
+
+{{< events/sponsors year="2027" event="4diacWinterSchool" source="silver" title="Silver Sponsors" 
+    headerClass="sponsor-level-heading"
+    itemClass="sponsor-logo"
+    displayBecomeSponsor="false" 
+    useMax="false" >}}
+
+Would you like to support the Winter School?
+Explore our [sponsorship opportunities](sponsorship/).
+
 
 For information about the previous event, visit the [1st 4days of Eclipse 4diac Winter School (2025)]({{< relref "/events/4diacwinterschool/2025/_index.md" >}}).
 

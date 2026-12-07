@@ -1,0 +1,57 @@
+{{- $year := .Get "year" -}}
+{{- $event := "4diacWinterSchool" -}}
+{{- $levels := slice "gold" "silver" "bronze" -}}
+
+{{- $base := index (index .Site.Data .Page.Lang) $year -}}
+
+{{- with $base -}}
+  {{- with index . $event -}}
+    {{- $sponsors := . -}}
+
+    <section class="winterschool-sponsor-footer">
+      <h2>Our Sponsors</h2>
+
+      <div class="winterschool-sponsor-groups">
+        {{ range $level := $levels }}
+          {{ with index $sponsors $level }}
+            {{ with .items }}
+
+              <div class="winterschool-sponsor-group">
+                <h3>{{ title $level }} Sponsors</h3>
+
+                <div class="winterschool-sponsor-logos">
+                  {{ range . }}
+                    {{ $width := .width | default "180px" | string | strings.TrimSuffix "px" | int }}
+
+                    {{ if .url }}
+                      <a href="{{ .url }}"
+                         target="_blank"
+                         rel="noopener noreferrer">
+                    {{ end }}
+
+                    <img src="{{ .image }}"
+                         alt="{{ .title }}"
+                         width="{{ div (mul (int $width) 7) 10 }}"
+                         loading="lazy">
+
+                    {{ if .url }}
+                      </a>
+                    {{ end }}
+                  {{ end }}
+                </div>
+              </div>
+
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      </div>
+
+      <p class="winterschool-sponsor-footer-link">
+        <a href="{{ relURL (printf "events/4diacwinterschool/%s/sponsorship/" $year) }}">
+          Explore our sponsorship opportunities
+        </a>
+      </p>
+    </section>
+
+  {{- end -}}
+{{- end -}}

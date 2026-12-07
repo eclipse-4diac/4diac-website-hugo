@@ -4,13 +4,14 @@ seo_title: "Venue | 2nd 4days of Eclipse 4diac Winter School 2027"
 headline: > 
    2<sup>nd</sup> 4days of <span class="white">Eclipse 4diac</span> Winter School
 tagline: >
-  Venue · February 8-11, 2027<br>Johannes Kepler University Linz, Austria
+  <span class="white">Venue</span> · February 8-11, 2027<br>
+  Johannes Kepler University Linz, Austria
 description: "Venue and travel information for the 2nd 4days of Eclipse 4diac Winter School."
 date: 2024-12-06
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"]]
+links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
 ---
 
 ## Johannes Kepler University Linz
@@ -102,4 +103,4 @@ If you have some time before or after the Winter School, we recommend exploring 
 
 For more information on what to see and do in Linz, visit [Linz Tourism](https://www.linztourismus.at/en/leisure).
 
-
+{{< 4d4d/sponsor-footer year="2027" >}}

@@ -4,13 +4,14 @@ seo_title: "Program | 2nd 4days of Eclipse 4diac Winter School 2027"
 headline: > 
   2<sup>nd</sup> 4days of <span class="white">Eclipse 4diac</span> Winter School
 tagline: >
-  Program · February 8-11, 2027<br>Johannes Kepler University Linz, Austria
+  <span class="white">Program</span> · February 8-11, 2027<br>
+  Johannes Kepler University Linz, Austria
 description: "The program of the 2nd 4days of Eclipse 4diac Winter School"
 date: 2025-12-06
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"]]
+links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
 ---
 
 ## Preliminary Program
@@ -44,4 +45,4 @@ We encourage participants to bring their own ideas and challenges. The organizer
 
 The hackathon concludes with short demonstrations, where teams can share their results, experiences, and lessons learned with the other participants.
 
-
+{{< 4d4d/sponsor-footer year="2027" >}}
