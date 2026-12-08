@@ -1,8 +1,23 @@
 releases:
+  - version: "3.3"
+    ide:
+      - label: "Linux x86_64"
+        platform: "linux.gtk.x86_64.tar.gz"
+      - label: "macOS Apple Silicon"
+        platform: "macosx.cocoa.aarch64.dmg"
+      - label: "macOS Intel"
+        platform: "macosx.cocoa.x86_64.dmg"
+      - label: "Windows"
+        platform: "win32.win32.x86_64.zip"
+    forte:
+      - label: "Source"
+        platform: "zip"
   - version: "3.2.1"
     ide:
       - label: "Linux x86_64"
         platform: "linux.gtk.x86_64.tar.gz"
+      - label: "macOS Apple Silicon"
+        platform: "macosx.cocoa.aarch64.dmg"
       - label: "macOS Intel"
         platform: "macosx.cocoa.x86_64.dmg"
       - label: "Windows"
@@ -11,6 +26,8 @@ releases:
     ide:
       - label: "Linux x86_64"
         platform: "linux.gtk.x86_64.tar.gz"
+      - label: "macOS Apple Silicon"
+        platform: "macosx.cocoa.aarch64.dmg"
       - label: "macOS Intel"
         platform: "macosx.cocoa.x86_64.dmg"
       - label: "Windows"
@@ -22,6 +39,8 @@ releases:
     ide:
       - label: "Linux x86_64"
         platform: "linux.gtk.x86_64.tar.gz"
+      - label: "macOS Apple Silicon"
+        platform: "macosx.cocoa.aarch64.dmg"
       - label: "macOS Intel"
         platform: "macosx.cocoa.x86_64.dmg"
       - label: "Windows"
@@ -34,6 +53,8 @@ releases:
     ide:
       - label: "Linux x86_64"
         platform: "linux.gtk.x86_64.tar.gz"
+      - label: "macOS Apple Silicon"
+        platform: "macosx.cocoa.aarch64.dmg"
       - label: "macOS Intel"
         platform: "macosx.cocoa.x86_64.dmg"
       - label: "Windows"
@@ -43,6 +64,8 @@ releases:
     ide:
       - label: "Linux x86_64"
         platform: "linux.gtk.x86_64.tar.gz"
+      - label: "macOS Apple Silicon"
+        platform: "macosx.cocoa.aarch64.dmg"
       - label: "macOS Intel"
         platform: "macosx.cocoa.x86_64.dmg"
       - label: "Windows"
@@ -55,6 +78,8 @@ releases:
     ide:
       - label: "Linux x86_64"
         platform: "linux.gtk.x86_64.tar.gz"
+      - label: "macOS Apple Silicon"
+        platform: "macosx.cocoa.aarch64.dmg"
       - label: "macOS Intel"
         platform: "macosx.cocoa.x86_64.dmg"
       - label: "Windows"
