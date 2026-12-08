@@ -10,10 +10,10 @@ hide_breadcrumb: true
 page_css_file: /4diac/css/download.css
 sidebar: 
   - sidebar-downloads-repos
-  - sidebar-early-access-downloads
+#  - sidebar-early-access-downloads
 ---
 
-## Latest Release: Eclipse 4diac 3.3
+## Latest Release: Eclipse 4diac 3.4
 
 {{< relCards useMatchHeight="true" source="cardsCurrentRelease" containerClass="col-xs-24 col-sm-8">}}
 
