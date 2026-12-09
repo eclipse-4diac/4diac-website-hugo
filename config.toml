@@ -665,7 +665,11 @@ timeout = "120s"
   name = "Access BaseX Database with XQuery"
   url = "/doc/communication/xqueries.html"
   weight = 12
-
+[[menu.sidebar]]
+  parent = "sb-doc-com"
+  name = "Controller Area Network (CAN)"
+  url = "/doc/communication/can.html"
+  weigth = 13
 ##################################################################
 [[menu.sidebar]]
   parent = "sb-doc"
