@@ -6,7 +6,7 @@ headline: >
 tagline: >
   <span class="white">Venue</span> · February 8-11, 2027<br>
   Johannes Kepler University Linz, Austria
-description: "Venue and travel information for the 2nd 4days of Eclipse 4diac Winter School."
+description: "Venue, accommodation, and travel information for the 2nd 4days of Eclipse 4diac Winter School at Johannes Kepler University Linz, including a special hotel rate for participants."
 date: 2024-12-06
 layout: "single"
 hide_page_title: true
@@ -34,6 +34,39 @@ Altenberger Straße 69, 4040 Linz, Austria
 
 For further orientation, please refer to the [interactive JKU campus map](https://maps.jku.at/).
 
+
+## Accommodation
+
+### Hotel Sommerhaus – Special Rate for Participants
+
+We have arranged a special accommodation rate for Winter School participants at [Hotel Sommerhaus Linz](https://www.sommerhaus-hotel.at/), located close to the JKU campus.
+
+A limited number of 20 single rooms has been reserved for Winter School participants under the following conditions:
+
+| | |
+|---|---|
+| Room type | Single room |
+| Room rate | €87 per night, including breakfast |
+| Available period | February 7–12, 2027 |
+| Booking deadline | January 20, 2027 |
+| Booking reference | **Winter School 2027** |
+
+Individual arrival and departure dates within the above period are possible.
+
+To benefit from this special rate, please book directly with the hotel by email at [hotel@studentenwerk.at](mailto:hotel@studentenwerk.at), quoting the booking reference **Winter School 2027**.
+
+Rooms are subject to availability within the reserved room allocation.
+Reservations and payments are handled directly between participants and the hotel.
+The special rate is not available through other booking platforms.
+
+### Alternative Accommodation
+
+Participants are free to arrange their accommodation individually.
+
+An overview of further accommodation options near the campus and in the city centre is available on the [JKU hotel information page](https://www.jku.at/en/campus/accommodations/hotels/).
+
+The JKU campus is well connected to the city centre by tram.
+For public transport connections and directions to the Winter School, please see [Getting to the Venue](#getting-to-the-venue).
 
 ## Getting to Linz
 

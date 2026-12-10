@@ -34,7 +34,8 @@ For administrative reasons, cancellations are not permitted, but we are happy to
 
 The participation fee includes all four days of the Winter School, including presentations, hands-on sessions, the hackathon, lunches, coffee breaks and social events.
 
-Travel and accommodation are not included. For travel information, please see the [Venue page](../venue/).
+Travel and accommodation are not included. We have arranged a special accommodation rate for Winter School participants at Hotel Sommerhaus Linz. 
+For booking details, alternative accommodation options, and travel information, please see the [Venue page](../venue/).
 
 ## Information for Students
 
