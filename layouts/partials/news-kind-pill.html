@@ -1,0 +1,4 @@
+{{/* Coloured pill with the kind of a news post (see news-kind.html). */}}
+{{- $kind := partial "news-kind.html" . -}}
+<span class="news-kind news-kind-{{ $kind.key }}"><i class="fa-solid {{ $kind.icon }}" aria-hidden="true"></i>{{ $kind.label }}</span>
+{{- /**/ -}}

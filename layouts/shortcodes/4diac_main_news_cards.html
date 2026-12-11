@@ -1,79 +1,36 @@
-<!-- layouts/shortcodes/4diac_main_news_cards.html -->
-{{ $containerClass := .Get "containerClass" | default "col-xs-24 col-sm-6" }}
-{{ $useMatchHeight := .Get "useMatchHeight" | default "false" }}
+{{/*
+  Latest news on the homepage: the newest posts as cards, with "View all",
+  mailing list and RSS buttons right-aligned below them. The heading links
+  to the news overview.
 
+  Uses Neptune's news teaser (.news-container .block-summary-item) for the
+  cards; the 4-column grid (equal heights, no match-height JS) is in home.css.
+*/}}
+{{ $count := .Get "count" | default 4 }}
 
-<div class="row news-cards-row">
-    <h2>Latest News</h2>
-    <!-- Subscription card -->
-    <div class="card-container {{ with $containerClass }} {{ . }}{{ end }}{{ if eq $useMatchHeight "true" }} match-height-item-by-row{{ end }}" >
-        <div class="card-panel panel panel-default" style="background-color: #fff3e3;">
-            <div class="panel-heading" aria-hidden="true">
-                <img class="img cover-image" src="/4diac/img/news.jpeg" alt="Eclipse 4diac News"/>
-            </div>
-            <div class="text-center vertical-align">
-                <a class="btn btn-primary view-all-btn news-btn-font" href="news">View all</a>
-            </div>
-            <div class="text-center vertical-align">
-                <a class="btn btn-primary subscribe-btn news-btn-font"
-                   href="https://accounts.eclipse.org/mailing-list/4diac-dev">Subscribe to Mailing list
-                </a>
-            </div>
-            <div class="text-center vertical-align">
-                <a class="btn btn-primary rss-btn news-btn-font "  href="index.xml" title="RSS Feed">
-                    <i class="fa fa-rss">&nbsp;</i>Subscribe to our RSS feed
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- News cards -->
-    {{ range first 3 (sort (where .Site.RegularPages "Section" "news") "Date" "desc") }}
-    <a href="{{ .Permalink }}">
-    <div class="card-container{{ with $containerClass }} {{ . }}{{ end }}{{ if eq $useMatchHeight "true" }} match-height-item-by-row{{ end }}">
-        {{ $glyphSet := false }}
-        {{ if or (isset . "glyph") (isset . "glyphSrc") }}
-        {{ $glyphSet = true }}
-        <div class="glyph-highlight">
-            <div class="glyph-container">
-                {{ if .glyph }}
-                <i class="fa {{ .glyph }}"></i>
-                {{ else }}
-                <img class="img margin-auto" src="{{ .glyphSrc }}" />
-                {{ end }}
-            </div>
-            <div class="glyph-bottom"></div>
-        </div>
-        {{ end }}
-
-        <div class="card-panel panel panel-default{{ if $glyphSet }} with-glyph{{ end }}" style="background-color: #fff3e3;">
-            {{ if isset . "imgSrc" }}
-            <div class="panel-heading" aria-hidden="true">
-                <!-- use single quotes outside to avoid nested double quotes in template defaults -->
-                <img class='img {{ .imgClass | default "img-responsive margin-auto" }}' src='{{ .imgSrc }}' alt='{{ .imgAlt }}'/>
-            </div>
-            {{ end }}
-
-            <div class="panel-body">
-                <h3 class="fw-700" style="font-size: larger;">
-                    {{ .Title }}
-                </h3>
-                <p><span style="color: var(--4diac-gray-dark-mid); font-weight: 400;">{{ .Date.Format "2 January, 2006" }}</span></p>
-                <div class="news-card-excerpt">
-                  {{ .Params.description | markdownify }}
-                </div>
-            </div>
-
-            {{ if isset . "links" }}
-            <div class="panel-footer text-center vertical-align">
-                {{ range $index, $link := .links }}
-                <a class='{{ if eq .style "button" }}btn {{ $link.linkClass | default "btn-primary" }}{{ else if eq $link.style "text" }}{{ $link.linkClass | default "brand-primary" }}{{ end }}'
-                   href='{{ $link.url }}'{{ with $link.title }} title='{{ . }}'{{ end }}>{{ $link.text }}</a>
-                {{ end }}
-            </div>
-            {{ end }}
-        </div>
-    </div>
-    </a>
+<section class="news-cards-row">
+  <h2 class="news-cards-heading">
+    <a href="/4diac/news/">Latest News<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </h2>
+  <div class="news-container news-cards-grid">
+    {{ range first $count (where .Site.RegularPages "Section" "news").ByDate.Reverse }}
+      <a class="block-summary-item news-card" href="{{ .RelPermalink }}">
+        {{ partial "news-kind-pill.html" . }}
+        <h3 class="news-card-title">{{ .Title }}</h3>
+        <time class="news-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January, 2006" }}</time>
+        <div class="news-card-excerpt">{{ partial "teaser-text.html" .Params.description }}</div>
+      </a>
     {{ end }}
-</div>
+  </div>
+  <div class="news-cards-actions">
+    <a class="btn btn-outline-primary" href="https://accounts.eclipse.org/mailing-list/4diac-dev">
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i> Mailing list
+    </a>
+    <a class="btn btn-outline-primary" href="/4diac/index.xml" title="RSS Feed">
+      <i class="fa fa-rss" aria-hidden="true"></i> RSS feed
+    </a>
+    <a class="btn btn-primary" href="/4diac/news/">
+      View all news <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>

@@ -3,6 +3,7 @@ title: "You Can't Make an Omelet Without Breaking Eggs!"
 date: 2023-05-31T00:00:00-00:00
 #redirect_url: "4diac/news/2023-12-06-Elektor"
 categories: ["announcements"]
+type: "newsitem"
 fordiacTeamGreating: true
 ---
 

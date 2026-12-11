@@ -15,7 +15,7 @@ sidebar:
 
 ## Latest Release: Eclipse 4diac 3.4
 
-{{< relCards useMatchHeight="true" source="cardsCurrentRelease" containerClass="col-xs-24 col-sm-8">}}
+{{< relCards source="cardsCurrentRelease" >}}
 
 The components of Eclipse 4diac are provided under 
 [Eclipse Public License, Version 2.0](https://www.eclipse.org/legal/epl-2.0/)!

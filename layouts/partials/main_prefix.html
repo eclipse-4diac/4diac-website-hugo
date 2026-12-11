@@ -1,0 +1,53 @@
+<!-- 
+  Copyright (c) 2025 Eclipse Foundation AISBL
+
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License v. 2.0 which is available at
+  http://www.eclipse.org/legal/epl-2.0.
+
+  SPDX-License-Identifier: EPL-2.0
+
+  4diac override: only reserve the sidebar column when the page has a
+  sidebar menu (same lookup as sidebar.html). main_suffix.html closes it.
+-->
+
+{{ $has_jumbotron := .Store.Get "has_jumbotron" }}
+
+{{ $show_sidebar := false }}
+{{ if and (ne .Page.Params.hide_sidebar true) (isset .Site.Menus "sidebar") }}
+  {{ $identifiers := slice "home" }}
+  {{ if .Page.Params.sidebar }}
+    {{ $identifiers = .Page.Params.sidebar }}
+  {{ else if .Page.Section }}
+    {{ $identifiers = slice .Page.Section }}
+  {{ end }}
+  {{ $show_sidebar = gt (len (where .Site.Menus.sidebar "Identifier" "in" $identifiers)) 0 }}
+{{ end }}
+{{ .Store.Set "show_sidebar" $show_sidebar }}
+<main id="main">
+  {{ partial "jumbotron.html" . }}
+  {{ partial "breadcrumbs.html" . }}
+  <div class="{{- .Params.container | default .Site.Params.container | default "container padding-bottom-30"}}">
+    {{ if $show_sidebar }}
+      <div class="row">
+        <div class='{{- .Params.main_sidebar_class | default .Site.Params.main_sidebar_class | default "col-md-6" }}'>
+          {{ partial "sidebar.html" . }}
+        </div>
+        <div class="{{- .Params.main_content_class | default .Site.Params.main_content_class | default "col-md-18"}}">
+    {{ end }}
+    {{ if eq .Page.Params.is_deprecated true }}
+      {{ $msg := .Page.Params.deprecation_msg | default "This page is deprecated and may contain some information that is no longer relevant or accurate." }}
+      <div class="alert alert-danger margin-top-20" role="alert">
+        {{ $msg }}
+      </div>
+    {{ end }}
+
+    {{ if ne .Page.Params.hide_page_title true }}
+      {{ if $has_jumbotron }}
+        <p class="h1">{{ .Title | safeHTML }}</p>
+      {{ else }}
+        <h1>{{ .Title | safeHTML }}</h1>
+      {{ end }}
+    {{ end }}
+
+

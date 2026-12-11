@@ -1,72 +1,50 @@
+{{/*
+  Release cards for the Download page, read from data/<lang>/<source>.yml.
 
-<!-- Allow for alt sources and languages -->
+  Item fields: heading, content, glyph (Font Awesome class), glyphLink (the
+  icon links there), links (list of {url, text, title}; an entry without
+  url is shown as plain text).
+
+  Shared card styles (.info-card*) are in 4diac_adjustments.css.
+*/}}
 {{ $source := .Get "source" | default "cards" }}
-{{ $languageBase := index .Site.Data .Site.Language.Lang }}
-<!-- Get the base of the testimonials by checking existence in localized section -->
-{{ $base := index .Site.Data $source}}
-{{ if and (ne $languageBase nil) (isset $languageBase $source)  }} 
+{{ $languageBase := index site.Data .Site.Language.Lang }}
+{{ $base := index site.Data $source }}
+{{ if and (ne $languageBase nil) (isset $languageBase $source) }}
   {{ $base = index $languageBase $source }}
 {{ end }}
 
-
-{{ $containerClass := .Get "containerClass" | default "col-xs-24 col-sm-8" }}
-{{ $useMatchHeight := .Get "useMatchHeight" | default "false" }}
-{{ $cardStyle := .Get "cardStyle" | default $base.style | default "vertical" }}
-{{ $cardDate := .Get "cardDate" | default "July 07" }}
-
-<div class="row">
+<div class="media-list info-cards">
   {{ range $base.items }}
-  {{ if .fullCardLink }}
-  <a href="{{ .fullCardLink }}">
-  {{ end }}
-  <div class="card-container{{ with $containerClass }} {{ . }}{{ end }}{{ if eq $useMatchHeight "true" }} match-height-item-by-row{{ end }}" >
-    {{ $glyphSet := false }}
-    {{ if or (isset . "glyph") (isset . "glyphSrc") }}
-    {{ $glyphSet = true }}
-    <div class="glyph-highlight">
-        <div class="glyph-container">
-            {{ if .glyphLink }}
-                <a href="{{ .glyphLink }}">
-            {{ end }}
-            {{ if .glyph }}
-                <i class="fa {{ .glyph }}" style="color: white;"></i>
-            {{ else }}
-                <img class="img margin-auto" src="{{ .glyphSrc }}" />
-            {{ end }}
-            {{ if .glyphLink }}
-                </a>
-            {{ end }}
-        </div>
-        <div class="glyph-bottom"></div>
-    </div>
-    {{ end }}
-    <div class="card-panel panel panel-default{{ if $glyphSet }} with-glyph{{ end }}{{ if eq $cardStyle "horizontal" }} horizontal-card{{ end }}{{ with .class }} {{ . }}{{ end }}" style="background-color: #fff3e3;">
-      {{ if isset . "imgSrc" }}
-      <div class="panel-heading" aria-hidden="true">
-        <img class="img {{ .imgClass | default "img-responsive margin-auto" }}" src="{{ .imgSrc }}" alt="{{ .imgAlt }}"/>
-      </div>
-      {{ end }}
-      <div class="panel-body">
-        {{ if isset . "heading" }}
-        <h3 class="fw-700{{ with .headingClass }} {{ . }}{{ end }}" style="font-size: larger;">{{ .heading }}</h3>
+    <div class="block-summary-item info-card">
+      <div class="info-card-header">
+        {{ with .heading }}<h3 class="info-card-title">{{ . }}</h3>{{ end }}
+        {{ if .glyph }}
+          {{ if .glyphLink }}
+            <a class="info-card-glyph" href="{{ .glyphLink }}" title="About {{ .heading }}">
+              <i class="fa {{ .glyph }}" aria-hidden="true"></i><span class="sr-only">About {{ .heading }}</span>
+            </a>
+          {{ else }}
+            <span class="info-card-glyph" aria-hidden="true"><i class="fa {{ .glyph }}"></i></span>
+          {{ end }}
         {{ end }}
-        <p><span style="color: #ff950e; font-weight: bold;">{{ .cardDate }}</span></p>
-        <p>{{ .content }}</p>
       </div>
-      {{ if isset . "links" }}
-      <div class="panel-footer text-left vertical-align">
-        <ul>
-        {{ range $index, $link := .links }} 
-         <li><a class="{{ $link.linkClass | default "brand-primary" }}" 
-            href="{{ $link.url }}"{{ with $link.title }} title="{{ . }}"{{ end }}>{{ $link.text }}</a></li>
+      <div class="info-card-body">
+        {{ with .content }}<p>{{ . }}</p>{{ end }}
+        {{ with .links }}
+          <ul class="info-card-links">
+            {{ range . }}
+              <li>
+                {{ if .url }}
+                  <a href="{{ .url }}"{{ with .title }} title="{{ . }}"{{ end }}>{{ .text }}</a>
+                {{ else }}
+                  {{ .text }}
+                {{ end }}
+              </li>
+            {{ end }}
+          </ul>
         {{ end }}
-        </ul>
       </div>
-      {{ end }}
     </div>
-  </div>
-  {{ if .fullCardLink }}
-  </a>
-  {{ end }}
   {{ end }}
 </div>

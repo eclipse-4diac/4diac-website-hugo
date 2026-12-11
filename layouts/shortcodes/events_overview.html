@@ -1,0 +1,20 @@
+{{/*
+  All events, grouped as in the "Events" main menu (config.toml), so new
+  events only need a menu entry. Styles are in 4diac_adjustments.css.
+*/}}
+{{ range site.Menus.main }}
+  {{ if eq .Identifier "events" }}
+    <div class="event-groups">
+      {{ range .Children }}
+        <section class="event-group">
+          <h3 class="event-group-title">{{ .Name }}</h3>
+          <ul class="event-list">
+            {{ range .Children }}
+              <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+    </div>
+  {{ end }}
+{{ end }}

@@ -1,19 +1,94 @@
 {{ define "main" }}
 
+{{/* All news posts share one layout: kind pill, summary box, accented
+     headings, sign-off and previous/next navigation within the same kind
+     (Weekly, Release, Announcement; see partials/news-kind.html).
+     Weekly posts additionally show their topics as cards.
+     Styles: .news-* and .weekly-* in 4diac_adjustments.css. */}}
+{{ $kind := partial "news-kind.html" . }}
+
 <div class="news-metadata">
   <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Monday, Jan 2, 2006" }}</time>
+  {{ partial "news-kind-pill.html" . }}
 </div>
-  
-<!-- Only add the description if it is set -->
+
 {{ with .Params.description }}
-  <p>{{ . | markdownify }}</p> 
+  <div class="news-summary news-summary-{{ $kind.key }}">
+    {{ if eq $kind.key "weekly" }}<p class="news-summary-label">This week</p>{{ end }}
+    {{ . | markdownify }}
+  </div>
 {{ end }}
 
-{{ .Content }} 
+{{/* Release posts link to the New and Noteworthy page of their version.
+     The version is taken from the title ("Eclipse 4diac 3.4 Released!");
+     front matter release_notes: "3.4" overrides it, release_notes: false
+     hides the card. Only shown if that page exists. */}}
+{{ if eq $kind.key "release" }}
+  {{ $nanVersion := "" }}
+  {{ with .Params.release_notes }}
+    {{ $nanVersion = . }}
+  {{ else }}
+    {{ if ne .Params.release_notes false }}
+      {{ with findRE `\d+\.\d+(\.\d+)?` .Title 1 }}{{ $nanVersion = index . 0 }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ with $nanVersion }}
+    {{ with site.GetPage (printf "/new-and-noteworthy/%s" .) }}
+      <a class="news-release-notes" href="{{ .RelPermalink }}">
+        <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+        <span>
+          <span class="news-release-notes-label">New and Noteworthy</span>
+          <span class="news-release-notes-title">What's new in Eclipse 4diac {{ $nanVersion }}</span>
+        </span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<div class="news-body{{ if eq $kind.key "weekly" }} weekly-body{{ end }}">
+  {{ .Content }}
+</div>
+
 {{ if .Params.fordiacTeamGreating }}
-<p>Cheers,<br>
+<p class="news-signoff">Cheers,<br>
       The Eclipse 4diac Team
 </p>
- {{ end }}
-  
+{{ end }}
+
+{{/* Previous / next post of the same kind */}}
+{{ $same := slice }}
+{{ range where site.RegularPages "Section" "news" }}
+  {{ if eq (partial "news-kind.html" .).key $kind.key }}{{ $same = $same | append . }}{{ end }}
+{{ end }}
+{{ $same = sort $same "Date" "asc" }}
+{{ $prev := "" }}
+{{ $next := "" }}
+{{ $found := false }}
+{{ range $same }}
+  {{ if $found }}
+    {{ if not $next }}{{ $next = . }}{{ end }}
+  {{ else if eq .RelPermalink $.RelPermalink }}
+    {{ $found = true }}
+  {{ else }}
+    {{ $prev = . }}
+  {{ end }}
+{{ end }}
+{{ if or $prev $next }}
+  <nav class="news-nav" aria-label="More {{ $kind.label }} posts">
+    {{ with $prev }}
+      <a class="news-nav-prev" href="{{ .RelPermalink }}">
+        <span class="news-nav-dir">Previous {{ lower $kind.label }}</span>
+        <span class="news-nav-title">{{ .Title }}</span>
+      </a>
+    {{ else }}<span></span>{{ end }}
+    {{ with $next }}
+      <a class="news-nav-next" href="{{ .RelPermalink }}">
+        <span class="news-nav-dir">Next {{ lower $kind.label }}</span>
+        <span class="news-nav-title">{{ .Title }}</span>
+      </a>
+    {{ end }}
+  </nav>
+{{ end }}
+
 {{ end }}

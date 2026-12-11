@@ -1,4 +1,4 @@
-<!-- 
+<!--
   Copyright (c) 2026 Johannes Kepler University Linz
 
   This program and the accompanying materials are made available under the
@@ -10,48 +10,44 @@
 
   SPDX-License-Identifier: EPL-2.0
 -->
-{{ $lang := .Page.Lang}}
-{{ $base := (index .Site.Data $lang) }}
+{{/*
+  Commercial support providers from data/<lang>/<source>.yml.
+  Item fields: name, type, topics (list), description, link, email,
+  linkedin_handle. Rendered as a grid of cards; styles are in support.css.
+  Note: no <header> elements here. Neptune makes every <header> sticky
+  (z-index 100), so card headers would stick over the navigation bar.
+*/}}
+{{ $lang := .Page.Lang }}
+{{ $base := index site.Data $lang }}
 {{ $source := .Get "source" | default "user" }}
-<div class="support-list-container">
-  {{ range (index (index $base) $source).items }}
-  <section class="support-entry">
-    <header class="entry-header">
-      <div class="entry-title-area">
-        <h3 class="entry-name">{{ if .link }} <a href="{{ .link }}" target="_blank"> {{ end }} {{ .name }} {{ if .link }} </a> {{ end }}</h3>
-        <span class="entry-type">{{ .type }}</span>
-      </div>
-      
-      <div class="entry-actions">
-        {{- if .linkedin_handle }}
-          <p> 
-            <a class="entry-social-btn"
-                 href="https://www.linkedin.com/in/{{ .linkedin_handle }}" target="_blank">
-              <i class="fa fa-linkedin"></i>&nbsp;Contact on LinkedIn!
-            </a>
-          </p>
-        {{ end -}}
-        {{- if .email }}
-          <p>
-            <a class="entry-social-btn"
-                 href="mailto:{{ .email }}" >
-              <i class="fa fa-envelope"></i>&nbsp;Contact via E-Mail!
-            </a>
-          </p>
-        {{ end -}}
-      </div>
-    </header>
-
-    <div class="entry-topics">
-      {{ range .topics }}
-      <span class="topic-tag">{{ . }}</span>
-      {{ end }}
+<div class="provider-list">
+  {{ range (index $base $source).items }}
+  <section class="provider-card">
+    <div class="provider-header">
+      <h3 class="provider-name">
+        {{- if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .name }}<i class="fa fa-external-link" aria-hidden="true"></i></a>{{ else }}{{ .name }}{{ end -}}
+      </h3>
+      {{ with .type }}<p class="provider-type">{{ . }}</p>{{ end }}
     </div>
 
-    <div class="entry-description">
-      <p>{{ .description }}</p>
-    </div>
+    {{ with .description }}<p class="provider-description">{{ . }}</p>{{ end }}
 
+    {{ with .topics }}
+      <ul class="provider-topics" aria-label="Services">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    {{ end }}
+
+    {{ if or .email .linkedin_handle }}
+      <div class="provider-actions">
+        {{ with .email }}
+          <a class="btn btn-outline-primary btn-sm" href="mailto:{{ . }}"><i class="fa fa-envelope" aria-hidden="true"></i> Contact via e-mail</a>
+        {{ end }}
+        {{ with .linkedin_handle }}
+          <a class="btn btn-outline-primary btn-sm" href="https://www.linkedin.com/in/{{ . }}" target="_blank" rel="noopener"><i class="fa fa-linkedin" aria-hidden="true"></i> Contact on LinkedIn</a>
+        {{ end }}
+      </div>
+    {{ end }}
   </section>
   {{ end }}
 </div>

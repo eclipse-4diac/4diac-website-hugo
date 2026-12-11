@@ -1,0 +1,23 @@
+{{/*
+  Eclipse 4diac component tiles from data/<lang>/products.yml, on a white
+  background (the start page shows the same tiles on the blue jumbotron).
+  Usage: {{< product_tiles exclude="forte" >}} leaves out the current page.
+  Styles: .product-tiles-light in 4diac_adjustments.css.
+*/}}
+{{ $exclude := .Get "exclude" }}
+{{ $languageBase := index site.Data .Site.Language.Lang }}
+{{ $data := index site.Data "products" }}
+{{ if and (ne $languageBase nil) (isset $languageBase "products") }}
+  {{ $data = index $languageBase "products" }}
+{{ end }}
+<div class="product-tiles product-tiles-light">
+  {{ range $data.items }}
+    {{ if ne .key $exclude }}
+      <a class="product-tile" href="{{ .url }}">
+        <i class="fa-solid {{ .icon }}" aria-hidden="true"></i>
+        <span class="product-name">{{ .name }}</span>
+        <span class="product-desc">{{ .desc }}</span>
+      </a>
+    {{ end }}
+  {{ end }}
+</div>

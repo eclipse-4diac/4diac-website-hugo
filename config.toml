@@ -16,15 +16,13 @@ timeout = "120s"
   keywords = ["eclipse", "project", "plug-ins", "plugins", "java", "ide", "swt", "refactoring", "free java ide", "tools", "platform", "open source", "development environment", "development", "ide"]
   news_count = 3
   gcse = "011805775785170369411:p3ec0igo0qq"
-  header_wrapper_class = "header-wrapper header-default-bg-img featured-jumbotron-bottom-shape"
   call_for_action_text = "Download"
   call_for_action_url = "/4diac/download/"
-  call_for_action_icon = "fa-download"
   logo = "/4diac/img/4diac_Logo_2024.svg"
   logo_url = "/4diac/"
   logo_width = "55%"
-  layout_style = "astro"
-  style_overrides="css/4diac_adjustments.css"
+  # Replaces the Neptune default hero background, so pages can set their own image
+  jumbotron_background_class = "featured-jumbotron-4diac"
   sidebar_layout = "default"
 # featured_content_publish_target = "eclipse_org"
 # js = ""
@@ -38,6 +36,45 @@ timeout = "120s"
   twitter_url = "https://x.com/4diac"
   youtube_url = "https://www.youtube.com/@4diac177" 
   linkedin_url = "https://www.linkedin.com/groups/6949091/"
+
+# Setting styles replaces the theme default, so Neptune must be listed first
+[[Params.styles]]
+  url = "https://www.eclipse.org/public/css/neptune.css"
+  cache = true
+
+[[Params.styles]]
+  url = "css/4diac_adjustments.css"
+  cache = true
+
+[[Params.socials]]
+  name = "X"
+  icon = "fa-brands fa-x-twitter"
+  url = "https://x.com/4diac"
+
+[[Params.socials]]
+  name = "YouTube"
+  icon = "fa-brands fa-youtube"
+  url = "https://www.youtube.com/@4diac177"
+
+[[Params.socials]]
+  name = "LinkedIn"
+  icon = "fa-brands fa-linkedin-in"
+  url = "https://www.linkedin.com/groups/6949091/"
+
+[[Params.socials]]
+  name = "GitHub"
+  icon = "fa-brands fa-github"
+  url = "https://github.com/eclipse-4diac"
+
+[[Params.socials]]
+  name = "Mailing list"
+  icon = "fa-solid fa-envelope"
+  url = "https://accounts.eclipse.org/mailing-list/4diac-dev"
+
+[[Params.socials]]
+  name = "Matrix chat"
+  icon = "fa-solid fa-comments"
+  url = "https://chat.eclipse.org/#/room/#eclipse-4diac:matrix.eclipse.org"
 
 [outputs]
   home = ["HTML", "RSS"]
@@ -172,20 +209,98 @@ timeout = "120s"
   weight = 2
   identifier = "news"
   url = "/news/"
+  [menu.main.params]
+    overview_text = "All news"
+    description = """
+      Releases, project announcements and the weekly development
+      summary of Eclipse 4diac.
+    """
+
+# The "Latest" group is filled by layouts/partials/mega_menu.html with the
+# newest post of each kind (params.dynamic); it has no static children.
+[[menu.main]]
+  name = "Latest"
+  weight = 1
+  identifier = "news-latest"
+  parent = "news"
+  [menu.main.params]
+    dynamic = "latest-news"
+
+[[menu.main]]
+  name = "Browse by Type"
+  weight = 2
+  identifier = "news-types"
+  parent = "news"
+
+[[menu.main]]
+  name = "Releases"
+  identifier = "news-releases"
+  url = "/news/releases/"
+  weight = 1
+  parent = "news-types"
+
+[[menu.main]]
+  name = "Announcements"
+  identifier = "news-announcements"
+  url = "/news/announcements/"
+  weight = 2
+  parent = "news-types"
+
+[[menu.main]]
+  name = "Eclipse 4diac Weekly"
+  identifier = "news-weekly"
+  url = "/news/weekly/"
+  weight = 3
+  parent = "news-types"
+
+[[menu.main]]
+  name = "New & Noteworthy"
+  identifier = "news-nan"
+  url = "/new-and-noteworthy/"
+  weight = 4
+  parent = "news-types"
+
+[[menu.main]]
+  name = "Stay up to Date"
+  weight = 3
+  identifier = "news-follow"
+  parent = "news"
+
+[[menu.main]]
+  name = "Mailing List"
+  identifier = "news-mailing-list"
+  url = "https://accounts.eclipse.org/mailing-list/4diac-dev"
+  weight = 1
+  parent = "news-follow"
+  [menu.main.params]
+    external = true
+
+[[menu.main]]
+  name = "RSS Feed"
+  identifier = "news-rss"
+  url = "/index.xml"
+  weight = 2
+  parent = "news-follow"
+
+[[menu.main]]
+  name = "Matrix Chat"
+  identifier = "news-matrix"
+  url = "https://chat.eclipse.org/#/room/#eclipse-4diac:matrix.eclipse.org"
+  weight = 3
+  parent = "news-follow"
+  [menu.main.params]
+    external = true
 
 [[menu.main]]
   name = "Events"
   weight = 3
   identifier = "events"
+  url = "/events/"
   [menu.main.params]
+    overview_text = "All events"
     description = """
-    Eclipse 4diac™ has been founded to support research activities and industrial adoption of distributed automation systems. 
-    Over time 4diac grew with new versions, improvements and new features for the modeling of distributed automation systems. 
-    Moreover, a special focus was the performance improvement of the runtime system. Even more important, 4diac as an 
-    IEC 61499-compliant distributed control environment for industrial and research applications has proven 
-    to be a stable basis for further research towards the next generation of distributed automation and control systems based 
-    on open standards. To get in contact with its users and share results and future plans 4diac participates at different events, 
-    which are collected here:
+      Winter Schools, Virtual Community Meetings and workshops:
+      learn Eclipse 4diac hands-on and meet the community.
     """
 
 
@@ -476,6 +591,7 @@ timeout = "120s"
   parent = "sb-doc"
   identifier = "sb-doc-install"
   name = "Installation"
+  url = "/doc/installation/"
   weight = 2
 [[menu.sidebar]]
   parent = "sb-doc-install"
@@ -560,6 +676,7 @@ timeout = "120s"
   parent = "sb-doc"
   identifier = "sb-doc-examples"
   name = "Examples"
+  url = "/doc/examples/"
   weight = 4
 [[menu.sidebar]]
   parent = "sb-doc-examples"
@@ -582,6 +699,7 @@ timeout = "120s"
   parent = "sb-doc"
   identifier = "sb-doc-io"
   name = "IO Access"
+  url = "/doc/io_config/"
   weight = 5
 [[menu.sidebar]]
   parent = "sb-doc-io"
@@ -604,6 +722,7 @@ timeout = "120s"
   parent = "sb-doc"
   identifier = "sb-doc-com"
   name = "Communication Protocols"
+  url = "/doc/communication/"
   weight = 6
 [[menu.sidebar]]
   parent = "sb-doc-com"
@@ -675,11 +794,12 @@ timeout = "120s"
   parent = "sb-doc"
   identifier = "sb-doc-spec"
   name = "Eclipse 4diac Specifications"
+  url = "/doc/specs/"
   weight = 7
 [[menu.sidebar]]
   parent = "sb-doc-spec"
   name = "Modelling Network Communication in IEC 61499"
-  url = "/doc/specs/FBrunscommunicationmodelWP.pdf"
+  url = "/doc/specs/fbrunscommunicationmodelwp.pdf"
   weight = 1
 
 ##################################################################
@@ -687,6 +807,7 @@ timeout = "120s"
   parent = "sb-doc"
   identifier = "sb-doc-dev"
   name = "Development Documentation"
+  url = "/doc/development/"
   weight = 8
 [[menu.sidebar]]
   parent = "sb-doc-dev"

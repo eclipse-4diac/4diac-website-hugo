@@ -1,37 +1,39 @@
-style: vertical
+# Communication channels on the Support page (support_channels shortcode).
+# Fields: heading, anchor (id of the row), glyph (Font Awesome 6 classes),
+# url, cta (button text), summary (markdown), bestFor (list), note (markdown).
 items:
-  - heading: Github
-    fullCardLink: https://github.com/eclipse-4diac
-    content: |
-      Use GitHub for **concrete, technical topics**.  
-      **Best for:**
+  - heading: GitHub
+    anchor: discussions
+    glyph: fa-brands fa-github
+    url: https://github.com/eclipse-4diac
+    cta: Open GitHub
+    summary: Use GitHub for **concrete, technical topics**.
+    bestFor:
       - Reporting bugs and regressions
       - Requesting or discussing new features
       - Component-specific technical questions
       - Proposing improvements
-
-      Issues and discussions are tracked per component and are the preferred place for technical follow-up and long-term reference.
-    glyph: fa-github  
+    note: Issues and discussions are tracked per component and are the preferred place for technical follow-up and long-term reference.
 
   - heading: Project Mailing List
-    fullCardLink: https://accounts.eclipse.org/mailing-list/4diac-dev
-    content: |
-      The mailing list is suited for **broader or cross-cutting topics**.  
-      **Best for:**
+    anchor: mailing-list
+    glyph: fa-solid fa-envelope
+    url: https://accounts.eclipse.org/mailing-list/4diac-dev
+    cta: Join the mailing list
+    summary: The mailing list is suited for **broader or cross-cutting topics**.
+    bestFor:
       - Design discussions spanning multiple components
       - Project-wide questions or announcements
       - Topics that benefit from longer-form discussion
-    glyph: fa-envelope-o
 
   - heading: Chat
-    fullCardLink: https://chat.eclipse.org/#/room/#eclipse-4diac:matrix.eclipse.org
-    content: |
-      For **informal and quick interaction**, please use our Matrix chat channels.  
-      **Best for:**
+    anchor: chat
+    glyph: fa-solid fa-comments
+    url: https://chat.eclipse.org/#/room/#eclipse-4diac:matrix.eclipse.org
+    cta: Open the Matrix chat
+    summary: For **informal and quick interaction**, please use our Matrix chat channels.
+    bestFor:
       - Quick questions
       - Clarifying small issues
       - Getting in touch with other users and contributors
-
-      Please note that chat is community-driven and responses may vary in time. 
-      For issues that require follow-up or tracking, GitHub is preferred.
-    glyph: fa-globe
+    note: Please note that chat is community-driven and responses may vary in time. For issues that require follow-up or tracking, GitHub is preferred.

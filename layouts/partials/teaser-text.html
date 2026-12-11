@@ -1,0 +1,7 @@
+{{/*
+  Renders markdown text for a teaser that is itself a link (news lists,
+  homepage news cards): links inside the text are removed but their text is
+  kept, as nested <a> elements are invalid and make browsers split the
+  teaser apart. Usage: {{ partial "teaser-text.html" .Params.description }}
+*/}}
+{{- . | markdownify | replaceRE `</?a\b[^>]*>` "" | safeHTML -}}

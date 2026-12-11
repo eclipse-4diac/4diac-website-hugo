@@ -1,0 +1,23 @@
+{{/*
+  Newest Release, Announcement and Weekly post as menu items with their
+  kind pill, for the "Latest" group of the News mega menu. The same for
+  every page, so it is used with partialCached.
+*/}}
+{{ $posts := sort (where site.RegularPages "Section" "news") "Date" "desc" }}
+{{ range $key := slice "release" "announcement" "weekly" }}
+  {{ $latest := "" }}
+  {{ range $posts }}
+    {{ if and (not $latest) (eq (partial "news-kind.html" .).key $key) }}{{ $latest = . }}{{ end }}
+  {{ end }}
+  {{ with $latest }}
+    <li>
+      <a class="mega-menu-news" href="{{ .RelPermalink }}">
+        <span class="mega-menu-news-meta">
+          {{ partial "news-kind-pill.html" . }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        </span>
+        <span class="mega-menu-news-title">{{ .Title }}</span>
+      </a>
+    </li>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,27 @@
+{{/*
+  Highlighted event card with a calendar-sheet date and action buttons.
+  Same component as the next-meeting card of community_meetings.
+
+  Parameters: month ("Feb"), day ("8–11"), label ("Upcoming edition"),
+  title, meta (date/location line), and up to three buttons as
+  link1/text1 (primary), link2/text2, link3/text3 (outline).
+  The inner content (markdown) is the description.
+  Styles (.event-highlight*) are in 4diac_adjustments.css.
+*/}}
+<div class="event-highlight">
+  <div class="event-highlight-date">
+    <span class="event-highlight-month">{{ .Get "month" }}</span>
+    <span class="event-highlight-day">{{ .Get "day" }}</span>
+  </div>
+  <div class="event-highlight-info">
+    {{ with .Get "label" }}<p class="event-highlight-label">{{ . }}</p>{{ end }}
+    <p class="event-highlight-when">{{ .Get "title" }}</p>
+    {{ with .Get "meta" }}<p class="event-highlight-time">{{ . }}</p>{{ end }}
+    {{ with .Inner }}<div class="event-highlight-text">{{ . | $.Page.RenderString (dict "display" "block") }}</div>{{ end }}
+  </div>
+  <div class="event-highlight-actions">
+    {{ with .Get "link1" }}<a class="btn btn-primary" href="{{ . }}">{{ $.Get "text1" }}</a>{{ end }}
+    {{ with .Get "link2" }}<a class="btn btn-outline-primary" href="{{ . }}">{{ $.Get "text2" }}</a>{{ end }}
+    {{ with .Get "link3" }}<a class="btn btn-outline-primary" href="{{ . }}">{{ $.Get "text3" }}</a>{{ end }}
+  </div>
+</div>

@@ -11,7 +11,7 @@ date: 2024-11-07
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../organisation", text: "Organisation"]]
+links: [[href: "../", text: "Overview"],[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../organisation", text: "Organisation"]]
 ---
 
 ## Johannes Kepler University, Linz
@@ -60,5 +60,5 @@ Linz also has a regional airport, although flight connections depend on the curr
 {{< image src="../../travel_schematic.png" alt="Travel schematic to reach JKU" width="100%" display="block" margin-left="auto" margin-right="auto" >}}
 {{< br >}}
 
-{{< events/sponsors event="4diacWinterSchool" year="2025" displayBecomeSponsor=false useMax=false title="Supporters" >}}
+{{< 4d4d/sponsors year="2025" levels="sponsors" labels="none" footer="true" title="Our Supporters" >}}
 
