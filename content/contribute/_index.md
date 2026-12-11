@@ -11,36 +11,21 @@ hide_breadcrumb: true
 ---
 
 
-### Learn how you can contribute to Eclipse 4diac
-#### *From code and testing to usability enhancements, documentation, and industrial feedback. Contributions of all kinds help improve quality, usability, and long-term sustainability.*
+## Learn how you can contribute to Eclipse 4diac {.page-intro}
+
+From code and testing to usability enhancements, documentation, and industrial feedback: contributions of all kinds help improve quality, usability, and long-term sustainability.
 
 ## Not sure where to start?  {.icon-start}
-- **New to Eclipse 4diac?**  
-  A good starting point is contributing to 
-  [documentation](#documentation-education-community) or helping with 
-  [testing and quality assurance](#quality-testing-bug-wrangling) or [translations](#localization-accessibility).
 
-- **Software developer?**  
-  Learn how to contribute to the 
-  [4diac IDE and 4diac FORTE](#development-engineering) or extend 
-  [Function Block libraries](#function-block-libraries).
+{{< supportCards source="cardsContribute" class="info-cards-2col" >}}
 
-- **UX or UI expert?**  
-  See how you can improve 
-  [usability and workflows](#ux-ui).
+{{< callout >}}
+**Prefer direct interaction?**\
+Join the regular [Eclipse 4diac Virtual Community Meetings](/4diac/events/virt-community/), where contributors and users discuss topics, answer questions, and help newcomers get started.
 
-- **Industrial user?**  
-  Read how to share 
-  [feedback and real-world use cases](#industrial-use-feedback).
-
-
-If you prefer direct interaction, you are welcome to join the regular [**Eclipse 4diac Virtual Community Meetings**](/4diac/events/virt-community/), 
-where contributors and users discuss topics, answer questions, and help newcomers get started.
-
-#### Looking for help or support?
-
-If you came here because you have a question, ran into a problem, or want to discuss usage or design topics, the Support page explains where and how to ask for help.
-→ [Go to the Eclipse 4diac Support page](/4diac/support/)
+**Looking for help or support?**\
+If you have a question, ran into a problem, or want to discuss usage or design topics, the [Eclipse 4diac Support page](/4diac/support/) explains where and how to ask for help.
+{{< /callout >}}
 
 ---
 

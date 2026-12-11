@@ -1,0 +1,15 @@
+{{/*
+  Kind of a news post, derived from its categories, used for the coloured
+  pills on the news lists, the homepage and the posts themselves:
+  "4diacweekly" -> Weekly, "Releases" -> Release, anything else -> Announcement.
+  Returns a dict: key, label, icon (Font Awesome 6 class).
+  Usage: {{ $kind := partial "news-kind.html" . }}
+*/}}
+{{ $cats := .Params.categories | default slice }}
+{{ $kind := dict "key" "announcement" "label" "Announcement" "icon" "fa-bullhorn" }}
+{{ if in $cats "4diacweekly" }}
+  {{ $kind = dict "key" "weekly" "label" "Weekly" "icon" "fa-calendar-week" }}
+{{ else if in $cats "Releases" }}
+  {{ $kind = dict "key" "release" "label" "Release" "icon" "fa-rocket" }}
+{{ end }}
+{{ return $kind }}

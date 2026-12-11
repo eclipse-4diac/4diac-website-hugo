@@ -1,0 +1,33 @@
+{{/*
+  Communication channels on the Support page as wide rows: icon, name,
+  summary and button on the left, "Best for" checklist and note on the
+  right (stacked on small screens). Data: data/<lang>/<source>.yml, see the
+  comment there. Styles: .channel-* in support.css.
+*/}}
+{{ $source := .Get "source" | default "cardsSupport" }}
+{{ $languageBase := index site.Data .Site.Language.Lang }}
+{{ $data := index site.Data $source }}
+{{ if and (ne $languageBase nil) (isset $languageBase $source) }}
+  {{ $data = index $languageBase $source }}
+{{ end }}
+<div class="channel-list">
+  {{ range $data.items }}
+    <section class="channel"{{ with .anchor }} id="{{ . }}"{{ end }}>
+      <div class="channel-main">
+        <span class="channel-glyph" aria-hidden="true"><i class="{{ .glyph }}"></i></span>
+        <h3 class="channel-title">{{ .heading }}</h3>
+        <p class="channel-summary">{{ .summary | markdownify }}</p>
+        <a class="btn btn-primary channel-cta" href="{{ .url }}">{{ .cta | default (printf "Open %s" .heading) }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="channel-details">
+        {{ with .bestFor }}
+          <p class="channel-label">Best for</p>
+          <ul class="channel-best-for">
+            {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+          </ul>
+        {{ end }}
+        {{ with .note }}<p class="channel-note">{{ . | markdownify }}</p>{{ end }}
+      </div>
+    </section>
+  {{ end }}
+</div>

@@ -1,4 +1,4 @@
-<!-- 
+<!--
   Copyright (c) 2020 Eclipse Foundation, Inc.
 
   This program and the accompanying materials are made available under the
@@ -9,66 +9,66 @@
     Martin Lowe <martin.lowe@eclipse-foundation.org>
 
   SPDX-License-Identifier: EPL-2.0
+
+  4diac: rewritten as a card grid (originally Eclipse Foundation's
+  committee bios shortcode).
 -->
-{{ $lang := .Page.Lang}}
-{{ $year := .Get "year" }}
-{{ if $year }}
-  {{ .Scratch.Set "base" (index (index .Site.Data $lang) $year) }}
-{{ else }}
-  {{ .Scratch.Set "base" (index .Site.Data $lang) }}
-{{ end }}
-{{ $base := .Scratch.Get "base" }}
+{{/*
+  4diac version: committers as cards (round photo or initials, name, role,
+  icon links, bio) in a two-column grid. Styles: .team-* in 4diac_adjustments.css (shared
+  with the Winter School speaker lists).
+
+  Parameters: source (data file in data/<lang>/[<year>/<event>/]), year and
+  event (optional sub-folders, e.g. Winter School speakers), imgRoot (photo folder),
+  class (extra grid class, e.g. "team-grid-muted" for former committers).
+  Item fields: name, role, img, link, linkedin_handle, twitter_handle,
+  email, bio (HTML), anchor.
+  Note: no <header> elements here. Neptune makes every <header> sticky
+  (z-index 100), so card headers would stick over the navigation bar.
+*/}}
+{{ $lang := .Page.Lang }}
+{{ $base := index site.Data $lang }}
+{{ with .Get "year" }}{{ $base = index $base . }}{{ end }}
+{{ with .Get "event" }}{{ $base = index $base . }}{{ end }}
 {{ $source := .Get "source" | default "user" }}
 {{ $imageRoot := .Get "imgRoot" | default "/images/committee/" }}
-<div class="eclipsefdn-user-bios">
-  <!-- Committee member -->
-  {{ range (index (index $base) $source).items }}
-  {{ $anchor := urlize .anchor }}
-  {{ if not $anchor }}
-    {{ $anchor = urlize .name }}
-  {{ end }}
-  <div class="row margin-top-30 margin-bottom-30" id="{{ $anchor }}">
-    <div class="eclipsefdn-user-bios-picture col-xs-24 col-sm-6">
-      {{ if .img }}
-      <img class="img-responsive" src="{{ $imageRoot }}{{ .img }}"
-        title="{{ .name }}" />
-      {{ else }}
-      <div class="icon-backdrop">
-        <div class="ratio"></div>
-        <div class="icon-container"><i class="fa fa-user"></i></div>
+
+<div class="team-grid{{ with .Get "class" }} {{ . }}{{ end }}">
+  {{ range (index $base $source).items }}
+    {{ $anchor := urlize (.anchor | default .name) }}
+    {{ $words := split .name " " }}
+    {{ $initials := printf "%s%s" (substr (index $words 0) 0 1) (substr (index $words (sub (len $words) 1)) 0 1) }}
+    <article class="team-card" id="{{ $anchor }}">
+      <div class="team-card-header">
+        {{ if .img }}
+          <img class="team-avatar" src="{{ $imageRoot }}{{ .img }}" alt="{{ .name }}" loading="lazy" />
+        {{ else }}
+          <span class="team-avatar team-avatar-initials" aria-hidden="true">{{ $initials }}</span>
+        {{ end }}
+        <div class="team-card-title">
+          <h3 class="team-name">
+            {{- if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end -}}
+          </h3>
+          {{ with .role }}<p class="team-role">{{ . }}</p>{{ end }}
+          {{ if or .link .linkedin_handle .twitter_handle .email }}
+            <ul class="team-links">
+              {{ with .link }}
+                <li><a href="{{ . }}" target="_blank" rel="noopener" title="Website"><i class="fa-solid fa-link" aria-hidden="true"></i><span class="sr-only">Website</span></a></li>
+              {{ end }}
+              {{ with .linkedin_handle }}
+                <li><a href="https://www.linkedin.com/in/{{ . }}" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span class="sr-only">LinkedIn</span></a></li>
+              {{ end }}
+              {{ with .twitter_handle }}
+                <li><a href="https://twitter.com/{{ . }}" target="_blank" rel="noopener" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><span class="sr-only">X (Twitter)</span></a></li>
+              {{ end }}
+              {{ with .email }}
+                <li><a href="mailto:{{ . }}" title="E-mail"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span class="sr-only">E-mail</span></a></li>
+              {{ end }}
+            </ul>
+          {{ end }}
+        </div>
       </div>
-      {{ end }}
-    </div>
-    <div class="eclipsefdn-user-bios-info col-xs-24 col-sm-18">
-      <h3>{{ if .link }} <a href="{{ .link }}" target="_blank"> {{ end }} {{ .name }} {{ if .link }} </a> {{ end }}</h3>
-      {{ .bio | safeHTML }}
-      <div class="d-flex ">
-	      {{- if .twitter_handle }}
-	      <p>
-	        <a class="twitter-follow-button btn btn-info btn-sm me-5"
-	          href="https://twitter.com/{{ .twitter_handle }}" target="_blank">
-	          <i class="fa fa-twitter"></i>&nbsp;{{ i18n "committee-twitter-follow-text" . }}
-	        </a>
-	      </p>
-	      {{ end -}}
-	      {{- if .linkedin_handle }}
-	      <p>
-	        <a class="twitter-follow-button btn btn-info btn-sm"
-	          href="https://www.linkedin.com/in/{{ .linkedin_handle }}" target="_blank">
-	          <i class="fa fa-linkedin"></i>&nbsp;Follow {{ .name }} on LinkedIn!
-	        </a>
-	      </p>
-	      {{ end -}}
-	      {{- if .email }}
-	      <p>
-	        <a class="twitter-follow-button btn btn-info btn-sm"
-	          href="mailto:{{ .email }}" >
-	          <i class="fa fa-envelope"></i>&nbsp;Contact {{ .name }} via E-Mail!
-	        </a>
-	      </p>
-	      {{ end -}}
-	   </div>
-    </div>
-  </div>
+      {{ with .bio }}<div class="team-bio">{{ . | safeHTML }}</div>{{ end }}
+    </article>
   {{ end }}
 </div>

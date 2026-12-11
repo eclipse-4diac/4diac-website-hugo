@@ -1,0 +1,31 @@
+# Eclipse 4diac Virtual Community Meetings
+# The page (content/events/virt-community.md) splits these into the next
+# meeting, upcoming and previous dates at build time, so after a meeting
+# only new dates need to be added here.
+# time is local time in Vienna (CET/CEST is shown automatically);
+# cancelled: true strikes a date through.
+zoom: "https://jku.zoom.us/j/99840792097?pwd=dj1Deby9bFK4aGkMtLruO9XoHtLpH0.1"
+agendaDoc: "https://docs.google.com/document/d/1XKoy3ec--dxvINVou9o_muGmMFUC0RBq-zF8rmqKj-g/edit?usp=sharing"
+time: "17:00"
+meetings:
+  - date: 2027-03-10
+  - date: 2027-02-10
+  - date: 2027-01-13
+  - date: 2026-12-09
+  - date: 2026-11-11
+  - date: 2026-10-14
+  - date: 2026-09-09
+  - date: 2026-08-12
+  - date: 2026-07-08
+  - date: 2026-06-10
+  - date: 2026-05-13
+  - date: 2026-04-15
+  - date: 2026-03-11
+  - date: 2026-02-18
+  - date: 2026-01-28
+  - date: 2025-12-17
+    cancelled: true
+  - date: 2025-10-15
+  - date: 2025-08-20
+  - date: 2025-06-04
+  - date: 2025-04-10

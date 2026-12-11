@@ -3,6 +3,7 @@ title: "Guest Post: Eclipse 4diac for Agrimechatronics: The Project logiBUS won 
 date: 2024-02-27T00:00:00-00:00
 #redirect_url: "4diac/news/2024-02-27-award"
 categories: ["announcements"]
+type: "newsitem"
 ---
 
 {{< image src="/4diac/img/news/LogiBUS_Logo.svg" alt="logiBUS" width="18%" >}} is the Fusion of IEC 61499 programming and ISO 11783 compatibiltiy. 

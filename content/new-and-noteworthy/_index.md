@@ -7,7 +7,8 @@ page_css_file: /4diac/css/nan.css
 hide_sidebar: false
 hide_page_title: true
 hide_breadcrumb: true
+cascade:
+  page_css_file: /4diac/css/nan.css
 ---
 
-{{< br >}}
 An overview of all Eclipse 4diac releases: what's new, what's improved, and what's coming next. 

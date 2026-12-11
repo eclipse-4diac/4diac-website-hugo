@@ -1,64 +1,47 @@
+{{/*
+  Cards for the Support and Contribute pages, read from data/<lang>/<source>.yml.
 
-<!-- Allow for alt sources and languages -->
+  Item fields: heading, content (markdown), glyph (Font Awesome class) and
+  optionally one of:
+  - fullCardLink: the whole card is one link (content must not contain links)
+  - cardLink: the title links there and the whole card is clickable, while
+    links in the content stay clickable on top (no nested <a> elements)
+
+  Optional parameter class: extra classes for the grid, e.g.
+  "info-cards-2col" for two columns instead of three.
+
+  Uses Neptune's teaser box (.media-list .block-summary-item) in a grid
+  (equal heights, no match-height JS); styles are in 4diac_adjustments.css.
+*/}}
 {{ $source := .Get "source" | default "cards" }}
-{{ $languageBase := index .Site.Data .Site.Language.Lang }}
-<!-- Get the base of the testimonials by checking existence in localized section -->
-{{ $base := index .Site.Data $source}}
-{{ if and (ne $languageBase nil) (isset $languageBase $source)  }} 
+{{ $languageBase := index site.Data .Site.Language.Lang }}
+{{ $base := index site.Data $source }}
+{{ if and (ne $languageBase nil) (isset $languageBase $source) }}
   {{ $base = index $languageBase $source }}
 {{ end }}
 
-
-{{ $containerClass := .Get "containerClass" | default "col-xs-24 col-sm-8" }}
-{{ $useMatchHeight := .Get "useMatchHeight" | default "false" }}
-{{ $cardStyle := .Get "cardStyle" | default $base.style | default "vertical" }}
-{{ $cardDate := .Get "cardDate" | default "July 07" }}
-
-<div class="row">
-  {{ range $base.items }}
-  {{ if .fullCardLink }}
-  <a href="{{ .fullCardLink }}">
-  {{ end }}
-  <div class="card-container{{ with $containerClass }} {{ . }}{{ end }}{{ if eq $useMatchHeight "true" }} match-height-item-by-row{{ end }}" >
-    {{ $glyphSet := false }}
-    {{ if or (isset . "glyph") (isset . "glyphSrc") }}
-    {{ $glyphSet = true }}
-    <div class="glyph-highlight">
-      <div class="glyph-container">
-        {{ if .glyph }}
-        <i class="fa {{ .glyph }}"></i>
-        {{ else }}
-        <img class="img margin-auto" src="{{ .glyphSrc }}" />
-        {{ end }}
-      </div>
-      <div class="glyph-bottom"></div>
-    </div>
+<div class="media-list info-cards{{ with .Get "class" }} {{ . }}{{ end }}">
+  {{ range $item := $base.items }}
+    {{ if .fullCardLink }}
+      <a class="block-summary-item info-card" href="{{ .fullCardLink }}">
+    {{ else }}
+      <div class="block-summary-item info-card{{ if .cardLink }} info-card-stretched{{ end }}">
     {{ end }}
-    <div class="card-panel panel panel-default{{ if $glyphSet }} with-glyph{{ end }}{{ if eq $cardStyle "horizontal" }} horizontal-card{{ end }}{{ with .class }} {{ . }}{{ end }}" style="background-color: #fff3e3;">
-      {{ if isset . "imgSrc" }}
-      <div class="panel-heading" aria-hidden="true">
-        <img class="img {{ .imgClass | default "img-responsive margin-auto" }}" src="{{ .imgSrc }}" alt="{{ .imgAlt }}"/>
-      </div>
-      {{ end }}
-      <div class="panel-body">
-        {{ if isset . "heading" }}
-        <h3 class="fw-700{{ with .headingClass }} {{ . }}{{ end }}" style="font-size: larger;">{{ .heading }}</h3>
+      <div class="info-card-header">
+        {{ with .heading }}
+          <h3 class="info-card-title">
+            {{- if $item.cardLink }}<a class="info-card-link" href="{{ $item.cardLink }}">{{ . }}</a>{{ else }}{{ . }}{{ end -}}
+          </h3>
         {{ end }}
-        <p><span style="color: #ff950e; font-weight: bold;">{{ .cardDate }}</span></p>
-        {{ .content | markdownify }}
-      </div>
-      {{ if isset . "links" }}
-      <div class="panel-footer text-center vertical-align">
-        {{ range $index, $link := .links }} 
-        <a class="{{ if eq .style "button" }}btn {{ $link.linkClass | default "btn-primary" }}{{ else if eq $link.style "text" }}{{ $link.linkClass | default "brand-primary" }}{{ end }}" 
-            href="{{ $link.url }}"{{ with $link.title }} title="{{ . }}"{{ end }}>{{ $link.text }}</a>
+        {{ with .glyph }}
+          <span class="info-card-glyph" aria-hidden="true"><i class="fa {{ . }}"></i></span>
         {{ end }}
       </div>
-      {{ end }}
-    </div>
-  </div>
-  {{ if .fullCardLink }}
-  </a>
-  {{ end }}
+      <div class="info-card-body">
+        {{/* Rendered with the current page as context: markdownify uses the
+             home page, which turned "#anchor" links into "/4diac/#anchor" */}}
+        {{ $.Page.RenderString (dict "display" "block") .content }}
+      </div>
+    {{ if .fullCardLink }}</a>{{ else }}</div>{{ end }}
   {{ end }}
 </div>

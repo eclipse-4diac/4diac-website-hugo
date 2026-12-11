@@ -18,28 +18,33 @@ layout: "single"
 #container: "container-fluid"
 custom_jumbotron_end: |
     <div class="custom-jumbotron-end-lead-text">
-        Eclipse 4diac provides
+        <span class="white">Eclipse 4diac</span> provides
     </div>
-    <div class="custom-jumbotron-end-link-group">
-        <a class="link-unstyled" href="/4diac/4diac_ide/">
-            <span class="link-overlay">IEC 61499 Engineering Tool</span>
-            4diac IDE
+    <div class="custom-jumbotron-end-link-group product-tiles">
+        <a class="product-tile" href="/4diac/4diac_ide/">
+            <i class="fa-solid fa-desktop" aria-hidden="true"></i>
+            <span class="product-name">4diac IDE</span>
+            <span class="product-desc">IEC 61499 Engineering Tool</span>
         </a>
-        <a class="link-unstyled" href="/4diac/4diac_forte/">
-            <span class="link-overlay">Real-time Capable IEC 61499 Execution Environment</span>
-            4diac FORTE
+        <a class="product-tile" href="/4diac/4diac_forte/">
+            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            <span class="product-name">4diac FORTE</span>
+            <span class="product-desc">Real-time Capable IEC 61499 Execution Environment</span>
         </a>
-        <a class="link-unstyled" href="/4diac/4diac_fbe/">
-            <span class="link-overlay">Easy to use Build Environment for 4diac&nbsp;FORTE</span>
-            4diac FBE
+        <a class="product-tile" href="/4diac/4diac_fbe/">
+            <i class="fa-solid fa-gears" aria-hidden="true"></i>
+            <span class="product-name">4diac FBE</span>
+            <span class="product-desc">Easy to use Build Environment for 4diac&nbsp;FORTE</span>
         </a>
-        <a class="link-unstyled" href="/4diac/4diac_lib/">
-            <span class="link-overlay">IEC 61499 Function Block Library</span>
-            4diac LIB
+        <a class="product-tile" href="/4diac/4diac_lib/">
+            <i class="fa-solid fa-book" aria-hidden="true"></i>
+            <span class="product-name">4diac LIB</span>
+            <span class="product-desc">IEC 61499 Function Block Library</span>
         </a>
-        <a class="link-unstyled" href="/4diac/4diac_sys/">
-            <span class="link-overlay">IEC 61499 example systems</span>
-            4diac SYS
+        <a class="product-tile" href="/4diac/4diac_sys/">
+            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+            <span class="product-name">4diac SYS</span>
+            <span class="product-desc">IEC 61499 example systems</span>
         </a>
     </div>
 featured_story: |
@@ -61,7 +66,6 @@ featured_story: |
             </a> -->
         </div>
     </div>
-    <div> <br> </div>
     <div class="featured-story-jumbotron jumbotron-item-highlighted">
         <div class="featured-story-jumbotron-content">
             <div class="featured-story-jumbotron-content-title">
@@ -79,4 +83,4 @@ featured_story: |
     </div>
 ---
 
-{{< 4diac_main_news_cards containerClass="col-xs-24 col-sm-6" useMatchHeight="true" >}}
+{{< 4diac_main_news_cards >}}

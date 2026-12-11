@@ -1,0 +1,9 @@
+{{/*
+  Muted box for side notes. The inner content is markdown.
+  Usage: {{< callout >}} ... {{< /callout >}}
+  Optional parameter class: e.g. "callout-note" for the orange variant.
+  Styles are in 4diac_adjustments.css.
+*/}}
+<div class="callout{{ with .Get "class" }} {{ . }}{{ end }}">
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>

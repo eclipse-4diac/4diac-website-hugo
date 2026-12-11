@@ -1,7 +1,6 @@
 items:
   - name: "Filip Pröstl Andren"
-    bio: |
-      <p>Lorem ipsum</p>
+    # TODO: add a bio (the placeholder "Lorem ipsum" was shown on the page)
   - name: "Gerhard Ebenhofer"
     bio: |
       <p>Gerhard Ebenhofer joined Eclipse 4diac at its founding, contributing early input to the 4diac IDE. 

@@ -1,0 +1,68 @@
+{{/*
+  Winter School sponsors, one card per tier with the logos centred.
+  Used on all Winter School pages so the sponsors look the same everywhere.
+
+  Data: data/<lang>/<year>/<event>/<level>.yml with items {title, url,
+  image, width}.
+
+  Parameters:
+    year      required, e.g. "2027"
+    event     default "4diacWinterSchool"
+    levels    comma list of data files, default "gold,silver,bronze"
+              (missing or empty levels are skipped)
+    labels    comma list of tier names (default: "<Level> Sponsors");
+              "none" hides the tier names
+    footer    "true": wrap in a section with a heading and, if the year has
+              a sponsorship page, a link to it (for the bottom of sub-pages)
+    title     heading in footer mode, default "Our Sponsors"
+
+  Styles: .sponsor-* in 4daysofe4.css.
+*/}}
+{{ $year := .Get "year" }}
+{{ $event := .Get "event" | default "4diacWinterSchool" }}
+{{ $levels := split (.Get "levels" | default "gold,silver,bronze") "," }}
+{{ $labelsParam := .Get "labels" | default "" }}
+{{ $labels := cond (ne $labelsParam "") (split $labelsParam ",") slice }}
+{{ $footer := eq (.Get "footer") "true" }}
+{{ $data := index (index (index site.Data .Page.Lang) $year) $event }}
+
+{{ $tiers := slice }}
+{{ range $i, $level := $levels }}
+  {{ $level = trim $level " " }}
+  {{ with index $data $level }}
+    {{ with .items }}
+      {{ $label := printf "%s Sponsors" (title $level) }}
+      {{ if eq $labelsParam "none" }}
+        {{ $label = "" }}
+      {{ else if gt (len $labels) $i }}
+        {{ $label = trim (index $labels $i) " " }}
+      {{ end }}
+      {{ $tiers = $tiers | append (dict "level" $level "label" $label "items" .) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ with $tiers }}
+  {{ if $footer }}<section class="sponsor-section"><h2>{{ $.Get "title" | default "Our Sponsors" }}</h2>{{ end }}
+  <div class="sponsor-tiers">
+    {{ range . }}
+      <div class="sponsor-tier sponsor-tier-{{ .level }}">
+        {{ with .label }}<p class="sponsor-tier-label">{{ . }}</p>{{ end }}
+        <div class="sponsor-logos">
+          {{ range .items }}
+            {{ $width := .width | default "180px" | string }}
+            {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="{{ .title }}">{{ end }}
+              <img src="{{ .image }}" alt="{{ .title }}" style="width: min(calc({{ $width }} * var(--logo-scale, 1)), 100%); height: auto" loading="lazy">
+            {{ if .url }}</a>{{ end }}
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
+  </div>
+  {{ if $footer }}
+    {{ with site.GetPage (printf "/events/4diacwinterschool/%s/sponsorship" $year) }}
+      <p class="sponsor-section-link"><a href="{{ .RelPermalink }}">Explore our sponsorship opportunities <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+    {{ end }}
+    </section>
+  {{ end }}
+{{ end }}

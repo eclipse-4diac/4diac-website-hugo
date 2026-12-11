@@ -10,7 +10,7 @@ date: 2024-11-07
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../organisation", text: "Organisation"]]
+links: [[href: "../", text: "Overview"],[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../organisation", text: "Organisation"]]
 ---
 
 ### Participation and Registration
@@ -39,5 +39,5 @@ Recognition of these credits at their home institution was subject to the respec
 For the 2025 edition, discounted rooms were available at [Hotel Sommerhaus](https://www.sommerhaus-hotel.at/de/linz), located close to the Winter School venue.
 
 
-{{< events/sponsors event="4diacWinterSchool" year="2025" displayBecomeSponsor=false useMax=false title="Supporters" >}}
+{{< 4d4d/sponsors year="2025" levels="sponsors" labels="none" footer="true" title="Our Supporters" >}}
 
