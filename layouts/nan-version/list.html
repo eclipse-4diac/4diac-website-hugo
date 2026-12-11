@@ -1,42 +1,91 @@
-
 {{ define "main" }}
 
-<div class="intro">
-  {{ .Content }}
-  
-  {{ $version := .File.Dir | path.Base | strings.TrimSuffix "/" }}
+{{/* Release notes of one version: summary box with date and download,
+     jump links to the components, one section per component (in the order
+     of the "components" front matter) and previous/next release links.
+     Styles are in nan.css. */}}
 
-  {{ $releaseDateFormatted := "TBD" }}
-  {{ if .Params.release_date }}
-    {{ $parsed := time .Params.release_date }}
-    {{ $releaseDateFormatted = $parsed.Format "January 2, 2006" }}
-  {{ end }}
-  
-  <p>Welcome to the Eclipse 4diac project! 
-The Eclipse 4diac {{ $version }} release is scheduled for {{ $releaseDateFormatted }}. 
-Eclipse 4diac can be downloaded from the project's <a href="/4diac/download">downloads page</a>.</p> 
+{{ $version := .File.Dir | path.Base | strings.TrimSuffix "/" }}
 
-  <p>Here are some of the more noteworthy items available in this release.</p>
-</div>
-
+{{ $releaseDateFormatted := "TBD" }}
+{{ $isUpcoming := true }}
+{{ with .Params.release_date }}
+  {{ $parsed := time . }}
+  {{ $releaseDateFormatted = $parsed.Format "January 2, 2006" }}
+  {{ $isUpcoming = gt $parsed now }}
+{{ end }}
 
 {{ $order := .Params.components }}
-  {{ if $order }}
-    {{ range $index, $component := $order }}
+
+<div class="nan-summary">
+  <div class="nan-summary-text">
+    {{ .Content }}
+    <p class="nan-summary-date">
+      <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+      {{ if $isUpcoming }}
+        Eclipse 4diac {{ $version }} is scheduled for <strong>{{ $releaseDateFormatted }}</strong>.
+      {{ else }}
+        Eclipse 4diac {{ $version }} was released on <strong>{{ $releaseDateFormatted }}</strong>.
+      {{ end }}
+    </p>
+    <p>Here are some of the more noteworthy items available in this release.</p>
+  </div>
+  <a class="btn btn-primary" href="/4diac/download/"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+</div>
+
+{{ if gt (len $order) 1 }}
+  <nav class="nan-components" aria-label="Components">
+    {{ range $order }}
       {{ with $.GetPage (printf "%s.md" .) }}
-        {{ $sub := . }}
-        {{/* anchor id from slug or urlized title */}}
-        {{ $id := urlize $component}}
-        {{ if gt $index 0 }}<hr>{{ end }}
-        <h2 id="{{ $id }}">{{ $sub.Title }}</h2>
-        {{ $sub.Content }}
+        <a class="release-component component-{{ .File.BaseFileName }}" href="#{{ urlize .File.BaseFileName }}">{{ .Title }}</a>
       {{ end }}
     {{ end }}
-  {{ else }}
-    <!-- fallback if no component order is defined -->
-    {{ range .Pages.ByWeight }}
-      {{ .Content }}
+  </nav>
+{{ end }}
+
+{{ if $order }}
+  {{ range $component := $order }}
+    {{ with $.GetPage (printf "%s.md" .) }}
+      <section class="nan-component">
+        <h2 id="{{ urlize $component }}" class="nan-component-heading component-{{ .File.BaseFileName }}">{{ .Title }}</h2>
+        {{ .Content }}
+      </section>
     {{ end }}
   {{ end }}
+{{ else }}
+  <!-- fallback if no component order is defined -->
+  {{ range .Pages.ByWeight }}
+    {{ .Content }}
+  {{ end }}
+{{ end }}
+
+{{/* Previous / next release, by release date */}}
+{{ $versions := sort .Parent.Sections "Params.release_date" "asc" }}
+{{ $prev := "" }}
+{{ $next := "" }}
+{{ $found := false }}
+{{ range $versions }}
+  {{ if $found }}
+    {{ if not $next }}{{ $next = . }}{{ end }}
+  {{ else if eq .RelPermalink $.RelPermalink }}
+    {{ $found = true }}
+  {{ else }}
+    {{ $prev = . }}
+  {{ end }}
+{{ end }}
+<nav class="news-nav" aria-label="Other releases">
+  {{ with $prev }}
+    <a class="news-nav-prev" href="{{ .RelPermalink }}">
+      <span class="news-nav-dir">Previous release</span>
+      <span class="news-nav-title">Eclipse 4diac {{ .File.Dir | path.Base | strings.TrimSuffix "/" }}</span>
+    </a>
+  {{ else }}<span></span>{{ end }}
+  {{ with $next }}
+    <a class="news-nav-next" href="{{ .RelPermalink }}">
+      <span class="news-nav-dir">Next release</span>
+      <span class="news-nav-title">Eclipse 4diac {{ .File.Dir | path.Base | strings.TrimSuffix "/" }}</span>
+    </a>
+  {{ end }}
+</nav>
 
 {{ end }}

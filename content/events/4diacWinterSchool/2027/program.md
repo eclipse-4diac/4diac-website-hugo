@@ -11,7 +11,7 @@ date: 2025-12-06
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
+links: [[href: "../", text: "Overview"],[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
 ---
 
 ## Preliminary Program
@@ -20,7 +20,9 @@ Four days, four themes: **Foundations, Exploration, Collaboration, and Innovatio
 Our preliminary program combines hands-on workshops, application reports,
 current research, and opportunities to engage with the Eclipse 4diac community.
 
-{{< image src="../Programm_4d4d_2027.svg" alt="Schedule of the 4days of Eclipse 4diac Winter School 2027" width="100%" >}}
+{{< block class="component-screenshot" >}}
+![Schedule of the 4days of Eclipse 4diac Winter School 2027](../Programm_4d4d_2027.svg)
+{{< /block >}}
 
 *The program is subject to change. Further information on individual sessions and speakers will be added over the coming weeks.*
 
@@ -45,4 +47,4 @@ We encourage participants to bring their own ideas and challenges. The organizer
 
 The hackathon concludes with short demonstrations, where teams can share their results, experiences, and lessons learned with the other participants.
 
-{{< 4d4d/sponsor-footer year="2027" >}}
+{{< 4d4d/sponsors year="2027" footer="true" >}}

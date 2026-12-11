@@ -1,0 +1,16 @@
+{{/*
+  Wraps markdown in a <div> with the given class, so plain markdown
+  (lists, tables) can be laid out by CSS.
+  Usage: {{< block class="checklist" >}} - item {{< /block >}}
+  For a wrapper around other block shortcodes (whose output is already
+  HTML) pass markdown="false", as markdown rendering would drop raw HTML:
+  {{< block class="spec-grid" markdown="false" >}} {{< block ... >}} ... {{< /block >}}
+  The layout classes are in 4diac_adjustments.css.
+*/}}
+<div class="{{ .Get "class" }}">
+  {{ if eq (.Get "markdown") "false" }}
+    {{ .Inner | safeHTML }}
+  {{ else }}
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  {{ end }}
+</div>

@@ -1,0 +1,101 @@
+{{/*
+  Virtual Community Meeting dates from data/<lang>/virtCommunity.yml.
+
+  Usage:
+    {{< community_meetings part="next" >}}      highlighted next meeting
+    {{< community_meetings part="upcoming" >}}  later dates as tiles
+    {{< community_meetings part="previous" >}}  past dates, collapsed
+
+  The split into next/upcoming/previous happens at build time (a meeting
+  counts as upcoming until the end of its day). Styles are in
+  4diac_adjustments.css.
+*/}}
+{{ $part := .Get "part" | default "next" }}
+{{ $languageBase := index site.Data .Site.Language.Lang }}
+{{ $data := index site.Data "virtCommunity" }}
+{{ if and (ne $languageBase nil) (isset $languageBase "virtCommunity") }}
+  {{ $data = index $languageBase "virtCommunity" }}
+{{ end }}
+{{ $time := $data.time | default "17:00" }}
+
+{{/* Build {t, cancelled} entries, split into upcoming and past */}}
+{{ $upcoming := slice }}
+{{ $past := slice }}
+{{ range $data.meetings }}
+  {{ $day := substr (printf "%v" .date) 0 10 }}
+  {{ $t := time.AsTime (printf "%sT%s:00" $day (.time | default $time)) "Europe/Vienna" }}
+  {{ $end := (time.AsTime (printf "%sT23:59:59" $day) "Europe/Vienna") }}
+  {{ $m := dict "t" $t "cancelled" (.cancelled | default false) }}
+  {{ if $end.After now }}
+    {{ $upcoming = $upcoming | append $m }}
+  {{ else }}
+    {{ $past = $past | append $m }}
+  {{ end }}
+{{ end }}
+{{ $upcoming = sort $upcoming "t" "asc" }}
+{{ $past = sort $past "t" "desc" }}
+
+{{ $next := "" }}
+{{ range $upcoming }}{{ if and (not $next) (not .cancelled) }}{{ $next = . }}{{ end }}{{ end }}
+
+{{ define "partials/inline/vc-zone.html" }}
+  {{- $off := .Format "-07" | replaceRE `^([+-])0?` "$1" -}}
+  {{- .Format "MST" }} (UTC{{ $off }})
+{{- end }}
+
+{{ if eq $part "next" }}
+  {{ with $next }}
+    <div class="event-highlight">
+      <div class="event-highlight-date">
+        <span class="event-highlight-month">{{ .t.Format "Jan" }}</span>
+        <span class="event-highlight-day">{{ .t.Format "2" }}</span>
+      </div>
+      <div class="event-highlight-info">
+        <p class="event-highlight-label">Next meeting</p>
+        <p class="event-highlight-when">
+          <time datetime="{{ .t.Format "2006-01-02T15:04:05-07:00" }}">{{ .t.Format "Monday, January 2, 2006" }}</time>
+        </p>
+        <p class="event-highlight-time">{{ .t.Format "15:04" }} {{ partial "inline/vc-zone.html" .t }} · Online via Zoom</p>
+      </div>
+      <div class="event-highlight-actions">
+        <a class="btn btn-primary" href="{{ $data.zoom }}"><i class="fa fa-video-camera" aria-hidden="true"></i> Join on Zoom</a>
+        <a class="btn btn-outline-primary" href="{{ $data.agendaDoc }}"><i class="fa fa-file-text-o" aria-hidden="true"></i> Agenda document</a>
+      </div>
+    </div>
+  {{ else }}
+    <div class="callout">
+      <p>The next meeting date will be announced soon.</p>
+    </div>
+  {{ end }}
+{{ end }}
+
+{{ if eq $part "upcoming" }}
+  <ul class="meeting-dates">
+    {{ range $upcoming }}
+      <li class="meeting-date{{ if .cancelled }} is-cancelled{{ end }}{{ if and $next (eq .t $next.t) }} is-next{{ end }}">
+        <time datetime="{{ .t.Format "2006-01-02T15:04:05-07:00" }}">
+          <strong>{{ .t.Format "January 2, 2006" }}</strong>
+          <span>{{ .t.Format "15:04" }} {{ partial "inline/vc-zone.html" .t }}</span>
+        </time>
+        {{ if .cancelled }}<span class="meeting-tag">Cancelled</span>{{ end }}
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}
+
+{{ if eq $part "previous" }}
+  {{ with $past }}
+    <details class="meeting-previous">
+      <summary>Previous meetings ({{ len . }})</summary>
+      <ul>
+        {{ range . }}
+          <li{{ if .cancelled }} class="is-cancelled"{{ end }}>
+            <time datetime="{{ .t.Format "2006-01-02T15:04:05-07:00" }}">{{ .t.Format "January 2, 2006" }}</time>
+            <span>{{ .t.Format "15:04" }} {{ partial "inline/vc-zone.html" .t }}</span>
+            {{ if .cancelled }}<span class="meeting-tag">Cancelled</span>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </details>
+  {{ end }}
+{{ end }}

@@ -12,9 +12,11 @@ hide_breadcrumb: true
 ---
 
 
-{{< comitter_bios source="4diaccommitters" imgRoot="../img/team/">}}
+## Active Committers
+
+{{< comitter_bios source="4diaccommitters" imgRoot="../img/team/" >}}
 
 ## Historical Committers
 
-{{< comitter_bios source="4diacretcommitters" imgRoot="../img/team/">}}
+{{< comitter_bios source="4diacretcommitters" imgRoot="../img/team/" class="team-grid-muted" >}}
 

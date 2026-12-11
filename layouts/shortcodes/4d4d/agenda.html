@@ -1,0 +1,68 @@
+{{/*
+  Winter School agenda from data/<lang>/<year>/<event>/agenda.yml:
+  a legend of the session types and one collapsible section per day (the
+  first one open), each session as a row with time, title, presenter,
+  organisation, type and an "Abstract" link that opens the theme's modal.
+  Replaces the theme's events/agenda tabs; the page must also contain the
+  bootstrap/modal shortcode with id "eclipsefdn-modal-event-session".
+
+  Data: types [{name, id, color}], sets [{name, items [{name, presenter,
+  organization (HTML), time, type, abstract (HTML)}]}].
+  Parameters: year (required), event (default "4diacWinterSchool"),
+  source (default "agenda").
+  Styles: .agenda-* in 4daysofe4.css.
+*/}}
+{{ $event := .Get "event" | default "4diacWinterSchool" }}
+{{ $source := .Get "source" | default "agenda" }}
+{{ $data := index (index (index (index site.Data .Page.Lang) (.Get "year")) $event) $source }}
+
+{{ $types := dict }}
+{{ range $data.types }}{{ $types = merge $types (dict .id .) }}{{ end }}
+
+{{ with $data }}
+  <ul class="agenda-legend" aria-label="Session types">
+    {{ range .types }}
+      <li><span class="agenda-dot" style="--type-color: {{ .color | safeCSS }}"></span>{{ .name }}</li>
+    {{ end }}
+  </ul>
+
+  <div class="agenda-days">
+    {{ range $i, $day := .sets }}
+      <details class="agenda-day"{{ if eq $i 0 }} open{{ end }}>
+        <summary>
+          <span class="agenda-day-title">{{ trim $day.name " \t" }}</span>
+          <span class="agenda-day-count">{{ len $day.items }} sessions</span>
+        </summary>
+        <ol class="agenda-sessions">
+          {{ range $session := $day.items }}
+            {{ $type := index $types (.type | default "") }}
+            <li class="agenda-session agenda-type-{{ .type | default "none" }}"{{ with $type }} style="--type-color: {{ .color | safeCSS }}"{{ end }}>
+              <div class="agenda-time">{{ replace (.time | default "") "-" "–" }}</div>
+              <div class="agenda-main">
+                <p class="agenda-title">{{ .name }}</p>
+                {{ if or .presenter .organization }}
+                  <p class="agenda-meta">
+                    {{ with .presenter }}<span class="agenda-presenter">{{ . }}</span>{{ end }}
+                    {{ with .organization }}<span class="agenda-org">{{ . | safeHTML }}</span>{{ end }}
+                  </p>
+                {{ end }}
+                {{ with .abstract }}
+                  {{/* Opens the page's bootstrap/modal (id
+                       "eclipsefdn-modal-event-session"): Neptune's script
+                       fills it from the data attributes and the hidden
+                       .modal-content that must directly follow the link. */}}
+                  <a class="agenda-abstract-link" href="#" data-toggle="modal" data-target="#eclipsefdn-modal-event-session"
+                     data-title="{{ $session.name }}" data-presenter="{{ $session.presenter }}" data-time="{{ $session.time }}">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Abstract
+                  </a>
+                  <div class="modal-content hidden">{{ . | safeHTML }}</div>
+                {{ end }}
+              </div>
+              {{ with $type }}<span class="agenda-type">{{ .name }}</span>{{ end }}
+            </li>
+          {{ end }}
+        </ol>
+      </details>
+    {{ end }}
+  </div>
+{{ end }}

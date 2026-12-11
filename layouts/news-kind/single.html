@@ -1,0 +1,62 @@
+{{ define "main" }}
+
+{{/* All news posts of one kind (front matter "news_kind": release, announcement
+     or weekly; see partials/news-kind.html), newest first, grouped by year.
+     Weekly posts are shown as compact rows, the others as entry cards.
+     Pages live in content/news-kinds/ with url /news/<slug>/. */}}
+
+{{ $kindKey := .Params.news_kind }}
+{{ $posts := slice }}
+{{ range where site.RegularPages "Section" "news" }}
+  {{ if eq (partial "news-kind.html" .).key $kindKey }}{{ $posts = $posts | append . }}{{ end }}
+{{ end }}
+{{ $posts = sort $posts "Date" "desc" }}
+
+<div class="news-kind-page">
+  <p class="news-kind-back"><a href="/4diac/news/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All news</a></p>
+  {{ with .Params.description }}<p class="news-kind-lead">{{ . }}</p>{{ end }}
+  <p class="news-kind-count">{{ len $posts }} {{ if eq $kindKey "weekly" }}issues{{ else }}posts{{ end }}</p>
+
+  {{ if eq $kindKey "weekly" }}
+    {{/* Weekly: one collapsible section per year (newest open), issues
+         grouped by month inside */}}
+    <div class="news-years">
+      {{ range $i, $year := $posts.GroupByDate "2006" }}
+        <details class="news-year"{{ if eq $i 0 }} open{{ end }}>
+          <summary>
+            <span class="news-year-title">{{ .Key }}</span>
+            <span class="news-year-count">{{ len .Pages }} issues</span>
+          </summary>
+          <div class="news-year-body">
+            {{ range .Pages.GroupByDate "January" }}
+              <section class="news-month">
+                <h3 class="news-month-title">{{ .Key }}</h3>
+                <ul class="news-kind-rows">
+                  {{ range .Pages }}
+                    <li>
+                      <a href="{{ .RelPermalink }}">
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+                        <span>{{ .Title | replaceRE `^Eclipse 4diac Weekly ` "Weekly " }}</span>
+                      </a>
+                    </li>
+                  {{ end }}
+                </ul>
+              </section>
+            {{ end }}
+          </div>
+        </details>
+      {{ end }}
+    </div>
+  {{ else }}
+    {{ range $posts.GroupByDate "2006" }}
+      <section class="news-kind-year">
+        <h2>{{ .Key }}</h2>
+        <div class="news-list">
+          {{ range .Pages }}{{ .Render "summary" }}{{ end }}
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
+</div>
+
+{{ end }}

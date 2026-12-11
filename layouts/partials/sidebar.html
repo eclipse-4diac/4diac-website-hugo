@@ -1,0 +1,112 @@
+<!--
+  Copyright (c) 2025 Eclipse Foundation AISBL
+
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License v. 2.0 which is available at
+  http://www.eclipse.org/legal/epl-2.0.
+
+  SPDX-License-Identifier: EPL-2.0
+
+  4diac override of the Neptune sidebar:
+  - all top-level groups start open (pages like Support have several);
+  - a subgroup opens when it links to the current page (#fragment ignored);
+  - a subgroup with a url gets an "Overview" entry linking to it first;
+  - the link of the current page gets class "active" and aria-current.
+    Links with a #fragment only jump within a page and are never marked;
+  - a page that is not in the menu itself but shows the same content as a
+    page that is (same title, e.g. the section page /doc/tutorials/, which
+    includes tutorials/overview.adoc) syncs the sidebar to that page.
+-->
+
+{{ if isset .Site.Menus "sidebar" }}
+  {{ $current := .RelPermalink }}
+  {{ $identifiers := slice "home" }}
+
+  {{ if .Page.Params.sidebar }}
+    {{ $identifiers = .Page.Params.sidebar }}
+  {{ else if .Page.Section }}
+    {{ $identifiers = slice .Page.Section }}
+  {{ end }}
+
+  {{ $menu_sections := where .Site.Menus.sidebar "Identifier" "in" $identifiers }}
+
+  {{/* Link targets of the shown menus (without #fragments) */}}
+  {{ $menu_urls := slice }}
+  {{ range $menu_sections }}
+    {{ range .Children }}
+      {{ with .URL }}{{ $menu_urls = $menu_urls | append (index (split . "#") 0) }}{{ end }}
+      {{ range .Children }}
+        {{ with .URL }}{{ $menu_urls = $menu_urls | append (index (split . "#") 0) }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{/* Not in the menu: use a page with the same title that is (duplicate
+       content under another address, e.g. a section page including it) */}}
+  {{ if and $menu_urls (not (in $menu_urls $current)) }}
+    {{/* compare titles with non-breaking spaces as normal spaces */}}
+    {{ $title := replace .Title "\u00a0" " " }}
+    {{ range where site.Pages "Section" .Section }}
+      {{ if and (ne .RelPermalink $current) (eq (replace .Title "\u00a0" " ") $title) (in $menu_urls .RelPermalink) }}
+        {{ $current = .RelPermalink }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{ with $menu_sections }}
+    <aside class="sidebar">
+      <a class="sidebar-toggle sidebar-toggle-open" type="button" href="#sidebar-open">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </a>
+      <a class="sidebar-toggle sidebar-toggle-close" type="button" href="#sidebar-close">
+        <i class="fa-solid fa-close" aria-hidden="true"></i>
+      </a>
+      <nav>
+        <ul class="sidebar-menu">
+          {{ range $index, $menu := . }}
+            <li class="menu-group">
+              <a href="#{{ $menu.Identifier }}" data-toggle="collapse" aria-expanded="true" class="dropdown-toggle">
+                {{ $menu.Name }}
+              </a>
+              <ul class="collapse in" id="{{ $menu.Identifier }}">
+                {{ range $menu.Children }}
+                  {{ if .HasChildren }}
+                    {{ $overview := .URL }}
+                    {{/* A real boolean: "and" would return the empty URL for groups
+                         without an overview page, giving aria-expanded="" and no
+                         arrow (Neptune only styles "true" and "false") */}}
+                    {{ $open := false }}
+                    {{ if and $overview (eq $overview $current) }}{{ $open = true }}{{ end }}
+                    {{ range .Children }}
+                      {{ if eq (index (split .URL "#") 0) $current }}{{ $open = true }}{{ end }}
+                    {{ end }}
+                    <li class="menu-subgroup">
+                      <a href="#{{ .Identifier }}" data-toggle="collapse" aria-expanded="{{ $open }}" class="dropdown-toggle{{ if $open }} active-parent{{ end }}">
+                        <span>{{ .Name }}</span>
+                      </a>
+                      <ul class="collapse{{ if $open }} in{{ end }}" id="{{ .Identifier }}">
+                        {{ with $overview }}
+                          {{ $active := eq . $current }}
+                          <li><a href="{{ . }}"{{ if $active }} class="active" aria-current="page"{{ end }}>Overview</a></li>
+                        {{ end }}
+                        {{ range .Children }}
+                          {{ $active := eq .URL $current }}
+                          <li><a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a></li>
+                        {{ end }}
+                      </ul>
+                    </li>
+                  {{ else }}
+                    {{ $active := eq .URL $current }}
+                    <li>
+                      <a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
+                    </li>
+                  {{ end }}
+                {{ end }}
+              </ul>
+            </li>
+          {{ end }}
+        </ul>
+      </nav>
+    </aside>
+  {{ end }}
+{{ end }}

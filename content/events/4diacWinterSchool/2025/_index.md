@@ -10,7 +10,7 @@ date: 2024-11-07
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "./program", text: "Program"],[href: "./venue", text: "Venue"],[href: "./participation", text: "Participation"],[href: "./organisation", text: "Organisation"]]
+links: [[href: "./", text: "Overview"],[href: "./program", text: "Program"],[href: "./venue", text: "Venue"],[href: "./participation", text: "Participation"],[href: "./organisation", text: "Organisation"]]
 ---
 
 *The first 4days of Eclipse 4diac Winter School took place from February 10–14, 2025, at Johannes Kepler University Linz, Austria. 
@@ -52,5 +52,5 @@ The [detailed program]({{< relref "./program" >}}) provides the complete schedul
   - **Women in Open Source:**  A session dedicated to promoting diversity and the inclusion of women in open-source communities.
   - **Open Source: From Revolutionary Idea to Mainstream:**  A session from the Eclipse Foundation on the evolution and impact of open-source software over the years and how to get involved in an open source project.
 
-{{< events/sponsors event="4diacWinterSchool" year="2025" displayBecomeSponsor=false useMax=false title="Supporters" >}}
+{{< 4d4d/sponsors year="2025" levels="sponsors" labels="none" footer="true" title="Our Supporters" >}}
 

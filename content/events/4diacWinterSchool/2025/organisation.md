@@ -10,7 +10,7 @@ date: 2024-11-07
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../organisation", text: "Organisation"]]
+links: [[href: "../", text: "Overview"],[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../organisation", text: "Organisation"]]
 ---
 
 ## Contact
@@ -29,5 +29,5 @@ Please send all inquiries to 4d4d@jku.at
   - [Friederike Bruns](https://uol.de/informatik/abteilungen/eingebettete-hardware-software-systeme-nebel/personen/msc-friederike-bruns-1), Carl von Ossietzky Universität Oldenburg, Germany 
 
 
-{{< events/sponsors event="4diacWinterSchool" year="2025" displayBecomeSponsor=false useMax=false title="Supporters" >}}
+{{< 4d4d/sponsors year="2025" levels="sponsors" labels="none" footer="true" title="Our Supporters" >}}
 

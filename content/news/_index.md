@@ -8,4 +8,7 @@ type: "news-overview"
 page_css_file: /4diac/css/news-overview.css
 ---
 
-
+{{< callout >}}
+**Looking for release notes?**\
+The [New and Noteworthy](/4diac/new-and-noteworthy/) pages describe what is new in each Eclipse 4diac release.
+{{< /callout >}}

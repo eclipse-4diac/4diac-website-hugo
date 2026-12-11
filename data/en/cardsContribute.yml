@@ -1,0 +1,28 @@
+items:
+  - heading: New to Eclipse 4diac?
+    cardLink: "#documentation-education-community"
+    glyph: fa-compass
+    content: |
+      A good starting point is contributing to
+      [documentation](#documentation-education-community), helping with
+      [testing and quality assurance](#quality-testing-bug-wrangling) or
+      [translations](#localization-accessibility).
+
+  - heading: Software developer?
+    cardLink: "#development-engineering"
+    glyph: fa-code
+    content: |
+      Contribute to [4diac IDE and 4diac FORTE](#development-engineering) or
+      extend the [Function Block libraries](#function-block-libraries).
+
+  - heading: UX or UI expert?
+    cardLink: "#ux-ui"
+    glyph: fa-paint-brush
+    content: |
+      See how you can improve [usability and workflows](#ux-ui).
+
+  - heading: Industrial user?
+    cardLink: "#industrial-use-feedback"
+    glyph: fa-industry
+    content: |
+      Share [feedback and real-world use cases](#industrial-use-feedback).

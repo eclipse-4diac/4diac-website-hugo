@@ -1,0 +1,21 @@
+items:
+  - heading: 2nd 4days of Eclipse 4diac Winter School
+    glyph: fa-graduation-cap
+    cardLink: "/4diac/events/4diacwinterschool/2027/"
+    content: |
+      **February 8–11, 2027 · JKU Linz, Austria**
+
+      Four days of hands-on learning about IEC 61499 and Eclipse 4diac,
+      including a participant-led hackathon.
+      See the [program](/4diac/events/4diacwinterschool/2027/program/) or
+      [register](/4diac/events/4diacwinterschool/2027/participation/).
+
+  - heading: Virtual Community Meetings
+    glyph: fa-video-camera
+    cardLink: "/4diac/events/virt-community/"
+    content: |
+      **Monthly, online via Zoom**
+
+      Get to know the community, see what is planned next, and bring your
+      questions to the project team.
+      See the [schedule](/4diac/events/virt-community/#schedule).

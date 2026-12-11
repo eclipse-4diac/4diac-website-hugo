@@ -1,13 +1,13 @@
 {{ define "main" }}
 
-  {{ .Content }} 
+  {{ .Content }}
 
-  {{ $pages := .Data.Pages.ByDate.Reverse }}
+  {{ $pages := .Pages.ByDate.Reverse }}
   {{ $paginator := .Paginate $pages}}
   {{ if ne $paginator.NumberOfElements 0 }}
     <div class="news-list">
       {{ range $paginator.Pages }}
-        
+
         <a href="{{- with .Params.redirect_url | default .Params.link | default .RelPermalink }} {{.}} {{- end }}" class="media media-link">
           <h4 class="media-heading">{{ .Title | safeHTML }}</h4>
 
@@ -19,6 +19,7 @@
               <li><span class="news-item-date">{{ $item.Date.Format "Jan 2" }}</span>
                 <span class="news-item-sep">–</span>
                 <span class="news-item-title">{{ $item.Title }}</span>
+                {{ partial "news-kind-pill.html" $item }}
               </li>
             {{ end }}
 
@@ -29,7 +30,7 @@
           {{ end }}
 
         </a>
-        
+
       {{ end }}
     </div>
     {{ template "_internal/pagination.html" . }}
