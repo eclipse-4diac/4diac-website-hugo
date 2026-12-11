@@ -1,0 +1,14 @@
+{{/*
+  News post in the year lists (/news/<year>/): kind pill and date, title,
+  description. Replaces the theme's summary.html for news posts; the accent
+  colour follows the kind (styles: .news-entry in 4diac_adjustments.css).
+*/}}
+{{ $kind := partial "news-kind.html" . }}
+<a href="{{- with .Params.redirect_url | default .Params.link | default .RelPermalink }}{{ . }}{{- end }}" class="media media-link news-entry news-entry-{{ $kind.key }}">
+  <p class="news-entry-meta">
+    {{ partial "news-kind-pill.html" . }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Monday, Jan 2, 2006" }}</time>
+  </p>
+  <h4 class="media-heading">{{ .Title | safeHTML }}</h4>
+  <div class="media-text">{{ partial "teaser-text.html" (.Params.summary | default .Params.description | default (.Plain | htmlUnescape | replaceRE "{{[\\s\\S]*?}}" "" | truncate 300)) }}</div>
+</a>

@@ -1,94 +1,78 @@
-{{ $file := .Get "file" | default "downloads" }}
-{{ $languageBase := index .Site.Data .Site.Language.Lang }}
+{{/*
+  List of older releases for the Download page, read from data/<lang>/<file>.yml.
 
-{{ $data := index site.Data $file}}
-{{ if and (ne $languageBase nil) (isset $languageBase $file)  }} 
+  Release fields: version, ide / forte / fbe (lists of {label, platform}).
+  Each release is a native <details> element (no Bootstrap collapse JS);
+  styles are in static/css/download.css.
+*/}}
+{{ $file := .Get "file" | default "downloads" }}
+{{ $languageBase := index site.Data .Site.Language.Lang }}
+
+{{ $data := index site.Data $file }}
+{{ if and (ne $languageBase nil) (isset $languageBase $file) }}
   {{ $data = index $languageBase $file }}
 {{ end }}
 
+{{ $base := "https://www.eclipse.org/downloads/download.php?file=/4diac/releases" }}
 
-<div class="panel-group" id="versions-accordion" role="tablist">
-
+<div class="release-list">
 {{ range $data.releases }}
-    {{ $version := .version }}
-    
-    {{ $parts := split $version "." }}
-    {{ $major := index $parts 0 }}
-    {{ $minor := cond (ge (len $parts) 2) (index $parts 1) "0" }}
-    {{ $patch := cond (ge (len $parts) 3) (index $parts 2) "0" }}
-    {{ $dir := (printf "%s.%s" $major $minor) }}
-    {{ $full := (printf "%s.%s.%s" $major $minor $patch) }}
-    
-    {{ $incubation := "" }}
-    {{ if lt (int $major) 2 }}
-       {{ $incubation = "-incubation"}}
+  {{ $version := .version }}
+
+  {{ $parts := split $version "." }}
+  {{ $major := index $parts 0 }}
+  {{ $minor := cond (ge (len $parts) 2) (index $parts 1) "0" }}
+  {{ $patch := cond (ge (len $parts) 3) (index $parts 2) "0" }}
+  {{ $dir := printf "%s.%s" $major $minor }}
+  {{ $full := printf "%s.%s.%s" $major $minor $patch }}
+
+  {{ $incubation := "" }}
+  {{ if lt (int $major) 2 }}
+    {{ $incubation = "-incubation" }}
+  {{ end }}
+
+  {{ $groups := slice }}
+  {{ with .ide }}
+    {{ $links := slice }}
+    {{ range . }}
+      {{ $links = $links | append (dict "label" .label "url" (printf "%s/%s/4diac-ide/4diac-ide%s_%s-%s" $base $dir $incubation $full .platform)) }}
     {{ end }}
-    
-    {{ $safeVersion := replace $version "." "-" }}
-    
-  <div class="panel panel-default">
-    
-    {{ partial "version-header.html" (dict "safeVersion" $safeVersion "version" $version) }}
-    
-    <div id="collapse-{{ $safeVersion }}"
-       class="panel-collapse collapse"
-       role="tabpanel">
-    <div class="panel-body">
+    {{ $groups = $groups | append (dict "name" "4diac IDE" "links" $links) }}
+  {{ end }}
+  {{ with .forte }}
+    {{ $links := slice }}
+    {{ range . }}
+      {{ $links = $links | append (dict "label" .label "url" (printf "%s/%s/forte/forte%s_%s.%s" $base $dir $incubation $full .platform)) }}
+    {{ end }}
+    {{ $groups = $groups | append (dict "name" "4diac FORTE" "links" $links) }}
+  {{ end }}
+  {{ with .fbe }}
+    {{ $links := slice }}
+    {{ range . }}
+      {{ $links = $links | append (dict "label" .label "url" (printf "%s/%s/4diac-fbe/4diac-fbe_%s-%s" $base $version $version .platform)) }}
+    {{ end }}
+    {{ $groups = $groups | append (dict "name" "4diac FBE" "links" $links) }}
+  {{ end }}
 
-      <div class="row">
-
-        {{ if .ide }}
-        <div class="col-sm-4">
-          <h4>4diac IDE</h4>
-          <ul class="list-unstyled">
-            {{ range .ide }}
-              <li>
-                 <a href="https://www.eclipse.org/downloads/download.php?file=/4diac/releases/{{ $dir }}/4diac-ide/4diac-ide{{ $incubation }}_{{ $full }}-{{ .platform }}">
-                   {{ .label }}
-                 </a>
-              </li>
+  <details class="release" id="release-{{ replace $version "." "-" }}">
+    <summary>
+      <span class="release-version">4diac {{ $version }}</span>
+      <span class="release-components">
+        {{ range $groups }}<span class="release-tag">{{ strings.TrimPrefix "4diac " .name }}</span>{{ end }}
+      </span>
+    </summary>
+    <div class="release-body">
+      {{ range $groups }}
+        <div class="release-group">
+          <h4 class="release-group-title">{{ .name }}</h4>
+          <ul class="release-links">
+            {{ range .links }}
+              <li><a href="{{ .url }}"><i class="fa fa-download" aria-hidden="true"></i>{{ .label }}</a></li>
             {{ end }}
           </ul>
         </div>
-        {{ end }}
-
-        {{ if .forte }}
-        <div class="col-sm-4">
-          <h4>4diac FORTE</h4>
-          <ul class="list-unstyled">
-            {{ range .forte }}
-              <li>
-                <a href="https://www.eclipse.org/downloads/download.php?file=/4diac/releases/{{ $dir }}/forte/forte{{ $incubation }}_{{ $full }}.{{ .platform }}">
-                  {{ .label }}
-                </a>
-              </li>
-            {{ end }}
-          </ul>
-        </div>
-        {{ end }}
-
-        {{ if .fbe }}
-        <div class="col-sm-4">
-          <h4>4diac FBE</h4>
-          <ul class="list-unstyled">
-            {{ range .fbe }}
-              <li>
-                <a href="https://www.eclipse.org/downloads/download.php?file=/4diac/releases/{{ $version }}/4diac-fbe/4diac-fbe_{{ $version }}-{{ .platform }}">
-                  {{ .label }}
-                </a>
-              </li>
-            {{ end }}
-          </ul>
-        </div>
-        {{ end }}
-
-      </div>
-
+      {{ end }}
     </div>
-  </div>
-  </div>
-
+  </details>
 {{ end }}
-
 </div>
-

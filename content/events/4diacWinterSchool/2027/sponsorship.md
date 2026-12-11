@@ -11,7 +11,7 @@ date: 2026-12-07
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
+links: [[href: "../", text: "Overview"],[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
 ---
 
 The 2nd 4days of Eclipse 4diac Winter School brings together an expected 20–30 Master's students, PhD students, and industry participants for four days of hands-on learning, exchange, and collaboration around IEC 61499, Eclipse 4diac, and open-source industrial automation.
@@ -58,19 +58,7 @@ Activity sponsorship includes dedicated acknowledgment at the supported activity
 
 We gratefully acknowledge the support of our sponsors in making the Winter School possible.
 
-{{< events/sponsors year="2027" event="4diacWinterSchool" source="gold" title="Gold Sponsors"
-    headerClass="sponsor-level-heading"
-    itemClass="sponsor-logo"
-    displayBecomeSponsor="false"
-    useMax="false"
->}}
-
-{{< events/sponsors year="2027" event="4diacWinterSchool" source="silver" title="Silver Sponsors"
-    headerClass="sponsor-level-heading"
-    itemClass="sponsor-logo"
-    displayBecomeSponsor="false"
-    useMax="false"
->}}
+{{< 4d4d/sponsors year="2027" >}}
 
 ## Become a Sponsor
 

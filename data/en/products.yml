@@ -1,0 +1,29 @@
+# Eclipse 4diac components, used by the product_tiles shortcode on the
+# component pages (/4diac_IDE/ etc.). The start page has the same tiles as
+# HTML in content/_index.md (custom_jumbotron_end); keep both in sync.
+items:
+  - key: ide
+    name: "4diac IDE"
+    desc: "IEC 61499 Engineering Tool"
+    icon: "fa-desktop"
+    url: "/4diac/4diac_ide/"
+  - key: forte
+    name: "4diac FORTE"
+    desc: "Real-time Capable IEC 61499 Execution Environment"
+    icon: "fa-microchip"
+    url: "/4diac/4diac_forte/"
+  - key: fbe
+    name: "4diac FBE"
+    desc: "Easy to use Build Environment for 4diac FORTE"
+    icon: "fa-gears"
+    url: "/4diac/4diac_fbe/"
+  - key: lib
+    name: "4diac LIB"
+    desc: "IEC 61499 Function Block Library"
+    icon: "fa-book"
+    url: "/4diac/4diac_lib/"
+  - key: sys
+    name: "4diac SYS"
+    desc: "IEC 61499 example systems"
+    icon: "fa-diagram-project"
+    url: "/4diac/4diac_sys/"

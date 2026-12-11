@@ -1,0 +1,25 @@
+<!-- 
+  Copyright (c) 2025 Eclipse Foundation AISBL
+
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License v. 2.0 which is available at
+  http://www.eclipse.org/legal/epl-2.0.
+
+  SPDX-License-Identifier: EPL-2.0
+
+  4diac override: without the Eclipse Foundation featured story banner
+  (.eclipsefdn-featured-story-banner, filled by Neptune's script) above the
+  navigation. The theme's hide_featured_story_banner switch cannot turn it
+  off site-wide, as its condition is or-ed with the page parameter.
+-->
+
+{{ $header_wrapper_class := .Params.header_wrapper_class | default .Site.Params.header_wrapper_class }}
+
+{{ partial "google_tag_manager_no_script.html" . }}
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="header-wrapper {{ $header_wrapper_class }}" id="header">
+  {{ partial "toolbar.html" . }}
+  {{ partial "navbar.html" . }}
+  {{ partial "mobile_menu.html" . }}
+  {{ partial "mega_menu.html" . }}
+</header>

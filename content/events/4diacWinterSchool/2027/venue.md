@@ -11,7 +11,7 @@ date: 2024-12-06
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
+links: [[href: "../", text: "Overview"],[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
 ---
 
 ## Johannes Kepler University Linz
@@ -103,4 +103,4 @@ If you have some time before or after the Winter School, we recommend exploring 
 
 For more information on what to see and do in Linz, visit [Linz Tourism](https://www.linztourismus.at/en/leisure).
 
-{{< 4d4d/sponsor-footer year="2027" >}}
+{{< 4d4d/sponsors year="2027" footer="true" >}}

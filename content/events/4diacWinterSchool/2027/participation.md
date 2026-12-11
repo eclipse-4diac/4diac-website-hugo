@@ -11,7 +11,7 @@ date: 2026-12-07
 layout: "single"
 hide_page_title: true
 page_css_file: /4diac/css/4daysofe4.css
-links: [[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
+links: [[href: "../", text: "Overview"],[href: "../program", text: "Program"],[href: "../venue", text: "Venue"],[href: "../participation", text: "Participation"],[href: "../sponsorship", text: "Sponsorship"]]
 ---
 
 ## Registration
@@ -46,4 +46,4 @@ Please bring your own laptop for the hands-on sessions and the hackathon. Softwa
 
 You are also welcome to bring your own challenges for the hackathon.
 
-{{< 4d4d/sponsor-footer year="2027" >}}
+{{< 4d4d/sponsors year="2027" footer="true" >}}

@@ -1,54 +1,65 @@
-
 {{ define "main" }}
 
-<div class="intro">
-</div>
+{{/* All releases, newest first (by release_date, so 3.10 sorts after 3.9).
+     The newest release that is out is highlighted; styles are in nan.css. */}}
+
+<div class="nan-intro">
   {{ .Content }}
+</div>
+
+{{ $versions := sort .Sections "Params.release_date" "desc" }}
+{{ $latestShown := false }}
 
 <div class="release-list">
-{{ range sort .Sections "Title" "desc" }}
+{{ range $versions }}
   {{ $version := . }}
 
-    {{ $releaseDateFormatted := "TBD" }}
-    {{ $isUpcoming := true }} {{/* per default a release is upcoming*/}}
-    {{ with $version.Params.release_date }}
-      {{ $parsed := time . }}
-      {{ $releaseDateFormatted = $parsed.Format "January 2, 2006" }}
-      {{ $isUpcoming = gt $parsed now }}
-    {{ end }}
-    
-    {{ $versionNr := .File.Dir | path.Base | strings.TrimSuffix "/" }}
-    
-    <a class="release-link" href="{{ .RelPermalink }}"> 
-    <div class="d-flex justify-content-between align-items-center">
-      <h2 class="release-heading">Eclipse 4diac {{ $versionNr }}</h2>
-      <i class="fa-solid fa-chevron-right"></i>
-    </div>
-    <div class="release-date {{ if $isUpcoming }}release-date-upcoming{{ end }}">
-      {{ if $isUpcoming }} Scheduled for {{ else }} Released on {{ end }}
-      {{ $releaseDateFormatted }}
+  {{ $releaseDateFormatted := "TBD" }}
+  {{ $isUpcoming := true }} {{/* per default a release is upcoming */}}
+  {{ with $version.Params.release_date }}
+    {{ $parsed := time . }}
+    {{ $releaseDateFormatted = $parsed.Format "January 2, 2006" }}
+    {{ $isUpcoming = gt $parsed now }}
+  {{ end }}
+
+  {{ $isLatest := false }}
+  {{ if and (not $isUpcoming) (not $latestShown) }}
+    {{ $isLatest = true }}
+    {{ $latestShown = true }}
+  {{ end }}
+
+  {{ $versionNr := .File.Dir | path.Base | strings.TrimSuffix "/" }}
+
+  <a class="release-link{{ if $isLatest }} is-latest{{ end }}{{ if $isUpcoming }} is-upcoming{{ end }}" href="{{ .RelPermalink }}">
+    <div class="release-link-header">
+      <div>
+        <h2 class="release-heading">Eclipse 4diac {{ $versionNr }}</h2>
+        <div class="release-date">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+          {{ if $isUpcoming }}Scheduled for{{ else }}Released on{{ end }}
+          {{ $releaseDateFormatted }}
+        </div>
+      </div>
+      {{ if $isLatest }}<span class="release-badge">Latest release</span>{{ end }}
+      {{ if $isUpcoming }}<span class="release-badge release-badge-upcoming">Upcoming</span>{{ end }}
     </div>
 
     <ul class="release-preview-list">
-        {{ range $comp := $version.Params.components }}
-          {{ $id := urlize . }}
-          {{ with $version.GetPage (printf "%s.md" $comp) }}
-            <li>
-              <span class="release-component component-{{.File.BaseFileName}}">{{ .Params.title | default .File.BaseFileName }}</span>
-              <!-- <span class="component-sep">–</span> -->
-              <span class="component-summary">{{ .Params.description }}</span>
-            </li>
-          {{ end }}
+      {{ range $comp := $version.Params.components }}
+        {{ with $version.GetPage (printf "%s.md" $comp) }}
+          <li>
+            <span class="release-component component-{{ .File.BaseFileName }}">{{ .Params.title | default .File.BaseFileName }}</span>
+            <span class="component-summary">{{ .Params.description }}</span>
+          </li>
         {{ end }}
+      {{ end }}
     </ul>
 
     <div class="release-footer">
-      <i class="fa-regular fa-file-lines"></i> Full release notes
+      Read the release notes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
     </div>
-
-    </a>
+  </a>
 {{ end }}
-
 </div>
 
 {{ end }}

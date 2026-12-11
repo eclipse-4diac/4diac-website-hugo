@@ -1,7 +1,7 @@
 ---
 title: 4diac IDE
 description: > 
-  New snapshot debugging capabilities, enhanced graphical queries in the Bulk Editor, EtherCAT engineering support, improved library management, and more efficient graphical and documentation editing workflows."
+  New snapshot debugging capabilities, enhanced graphical queries in the Bulk Editor, EtherCAT engineering support, improved library management, and more efficient graphical and documentation editing workflows.
 ---
 
 4diac IDE 3.4 introduces new capabilities for debugging running control applications, querying large function block networks, and engineering EtherCAT devices. Furthermore, this release brings substantial improvements to library management, graphical editors, integrated documentation, and the underlying technology stack.

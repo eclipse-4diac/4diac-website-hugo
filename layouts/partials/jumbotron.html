@@ -1,0 +1,100 @@
+{{/*
+  Copyright (c) 2025 Eclipse Foundation AISBL
+
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License v. 2.0 which is available at
+  http://www.eclipse.org/legal/epl-2.0.
+
+  SPDX-License-Identifier: EPL-2.0
+
+  4diac override of the Neptune jumbotron: adds back the subtitle,
+  featured_story and custom_jumbotron_end page params used by the homepage.
+*/}}
+
+{{ $jumbotron_container := .Page.Params.jumbotron_container | default "container" }}
+{{ $jumbotron_class := .Params.jumbotron_class | default .Site.Params.jumbotron_class | default "col-xs-24" }}
+{{ $headline := .Page.Params.headline }}
+{{ $tagline := .Page.Params.tagline }}
+{{ $links := .Page.Params.links }}
+{{ $show_featured_story := .Page.Params.show_featured_story | default false }}
+{{ $custom_jumbotron_end := .Page.Params.custom_jumbotron_end }}
+{{ $default_btn_class := "btn btn-primary" }}
+
+{{ $jumbotron_background_class := .Page.Params.jumbotron_background_class | default .Site.Params.jumbotron_background_class | default "bg bg-hero-1" }}
+
+{{ .Store.Set "has_jumbotron" (or (isset .Page.Params "headline") (isset .Page.Params "custom_jumbotron")) }}
+{{ $has_jumbotron := .Store.Get "has_jumbotron" }}
+
+{{ if $has_jumbotron }}
+  <section class="featured-jumbotron {{ $jumbotron_background_class }}">
+    {{/* Animated function block network (static/js/fbn-banner.js, loaded
+         on every page in main_suffix.html) */}}
+    <canvas class="fbn-canvas" aria-hidden="true"></canvas>
+    <div class="{{ $jumbotron_container }}">
+      <div class="{{ $jumbotron_class }}">
+        <div class="featured-jumbotron-heading-group">
+          {{ with $.Page.Params.preheadline }}
+            <p class="featured-jumbotron-preheadline">{{- . | safeHTML -}}</p>
+          {{ end }}
+          {{ with $headline }}
+            <h1 class="featured-jumbotron-headline">{{- . | safeHTML -}}</h1>
+          {{ end }}
+        </div>
+        {{ with .Page.Params.subtitle }}
+          <p class="featured-jumbotron-subtitle">{{- . | safeHTML -}}</p>
+        {{ end }}
+        {{ with $tagline }}
+          <p class="featured-jumbotron-tagline">{{- . | safeHTML -}}</p>
+        {{ end }}
+        {{ if isset .Page.Params "custom_jumbotron" }}
+          <div class="row">
+            <div class="{{- .Params.custom_jumbotron_class | default .Site.Params.custom_jumbotron_class | default "col-xs-24" }}">
+              {{ .Page.Params.custom_jumbotron | safeHTML }}
+            </div>
+          </div>
+        {{ end }}
+        {{ with $links }}
+          <ul class="featured-jumbotron-links list-inline">
+            {{ range $key,$val := index . }}
+              {{ $btn_class := "" }}
+              {{ with (index $val 2) }}
+                {{ $btn_class = .class }}
+              {{ else }}
+                {{ $btn_class = $default_btn_class }}
+              {{ end }}
+              {{/* Mark the button of the current page (relative hrefs such as
+                   "../program" are resolved against this page's URL) */}}
+              {{ $href := (index $val 0).href }}
+              {{ $target := $href }}
+              {{ if not (or (hasPrefix $href "/") (hasPrefix $href "http")) }}
+                {{ $target = path.Join $.Page.RelPermalink $href }}
+              {{ end }}
+              {{ $isCurrent := eq (strings.TrimSuffix "/" $target) (strings.TrimSuffix "/" $.Page.RelPermalink) }}
+              <li>
+                <a class="{{ $btn_class }}{{ if $isCurrent }} is-current{{ end }}" href="{{ $href }}"{{ if $isCurrent }} aria-current="page"{{ end }} {{ with (index $val 3) -}} id="{{ .id | safeHTMLAttr }}" {{- end }}>
+                  {{ (index $val 1).text }}
+                </a>
+              </li>
+            {{ end }}
+          </ul>
+        {{ end }}
+        {{ if or $show_featured_story $custom_jumbotron_end }}
+          {{/* 4diac: the custom end (product tiles) comes before the featured
+               stories (orange banners) */}}
+          <div class="featured-jumbotron-end">
+            {{ with $custom_jumbotron_end }}
+              <div class="featured-jumbotron-end-custom">
+                {{ . | safeHTML }}
+              </div>
+            {{ end }}
+            {{ if $show_featured_story }}
+              <div class="featured-container">
+                {{ .Page.Params.featured_story | safeHTML }}
+              </div>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}
