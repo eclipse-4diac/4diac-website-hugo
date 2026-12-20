@@ -47,4 +47,16 @@ We encourage participants to bring their own ideas and challenges. The organizer
 
 The hackathon concludes with short demonstrations, where teams can share their results, experiences, and lessons learned with the other participants.
 
+
+## Registration
+
+Interested in joining us? 
+Register by **January 15, 2027**, to benefit from our early-bird rates.
+
+[Register Now](https://www.conftool.com/4d4d2027/index.php?page=index)
+{.registration-btn .btn .btn-primary}
+
+For participation fees and registration conditions, please see our [Participation page](../participation/).
+
+
 {{< 4d4d/sponsors year="2027" footer="true" >}}

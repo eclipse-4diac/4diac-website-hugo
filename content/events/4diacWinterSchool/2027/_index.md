@@ -39,11 +39,12 @@ The Winter School will take place at the LIT Open Innovation Center on the campu
 
 For further information, including a campus map and travel recommendations, visit our [venue page](venue/).
 
-## Registration
+## Registration is Open!
 
-Registration will open soon.
+Register by **January 15, 2027**, to benefit from our early-bird rates.
 
-For information on participation fees, registration deadlines, and preparation for the Winter School, please visit our [Participation page](participation/).
+[Register Now](https://www.conftool.com/4d4d2027/index.php?page=index)
+{.registration-btn .btn .btn-primary}
 
 ## Our Sponsors
 

@@ -106,6 +106,9 @@ timeout = "120s"
   [markup.asciidocExt.attributes]
       skip-front-matter = "true"  # Tell Asciidoctor to ignore Hugo's front matter
 
+[markup.goldmark.parser.attribute]
+  block = true
+
 [permalinks]
   news = "/:sections/:year/:slug/"
 
