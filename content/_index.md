@@ -54,16 +54,14 @@ featured_story: |
               2<sup>nd</sup> 4days of Eclipse 4diac Winter School
             </div>
             <p class="featured-story-jumbotron-content-body">
-               <strong>February 8–11, 2027 · JKU Linz, Austria</strong><br>
-                Join us for four days of hands-on learning about IEC 61499 and Eclipse 4diac. 
-                Planned highlights include a hackathon to build larger control applications or contribute to Eclipse 4diac.
+              <strong>February 8–11, 2027 · JKU Linz, Austria</strong><br>
+              Join us for four days of hands-on learning, technical exchange and a full-day hackathon to build control applications or contribute to Eclipse 4diac.<br>
+              <strong>Early-bird registration until January 15, 2027.</strong>
             </p>
         </div>
         <div class="featured-story-jumbotron-links">
+            <a class="featured-story-jumbotron-links-button btn btn-secondary" href="https://www.conftool.com/4d4d2027/index.php?page=index">Register Now</a>
             <a class="featured-story-jumbotron-links-button btn btn-primary" href="./events/4diacwinterschool/2027">Learn More</a>
-        <!--    <a class="featured-story-jumbotron-links-button btn btn-primary" href="https://eclipse.zoom.us/meeting/register/tZMsfumsrD8rEt3ZLGzwwTfUJNj9r2YS9UkH#/registration">
-              Part 2: Nov 21
-            </a> -->
         </div>
     </div>
     <div class="featured-story-jumbotron jumbotron-item-highlighted">

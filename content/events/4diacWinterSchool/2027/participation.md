@@ -16,9 +16,11 @@ links: [[href: "../", text: "Overview"],[href: "../program", text: "Program"],[h
 
 ## Registration
 
-**Registration will open soon.**
+[Register Now](https://www.conftool.com/4d4d2027/index.php?page=index)
+{.registration-btn .btn .btn-primary}  
 
-Early-bird registration is available until **January 15, 2027**. Registration closes on **January 31, 2027**.
+Early-bird registration is available until **January 15, 2027**. 
+Registration closes on **January 31, 2027**.
 
 The number of participants is limited, and places are allocated on a first-come, first-served basis.
 
