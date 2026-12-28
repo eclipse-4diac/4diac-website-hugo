@@ -1,6 +1,6 @@
 ---
 title: "Eclipse 4diac Weekly"
-description: "Every week a short summary of what happened across the Eclipse 4diac projects."
+description: "A weekly summary of developments across the Eclipse 4diac project."
 url: "/news/weekly/"
 type: "news-kind"
 news_kind: "weekly"
