@@ -1654,7 +1654,7 @@ main .news-kind-back a:not(.btn) {
 
 .news-year-count {
   background: var(--bg);
-  border: 1px solid var(--4diac-gray-pale);
+  border: none;
   border-radius: 999px;
   color: var(--4diac-blue-medium-1);
   font-size: 1.2rem;
@@ -1674,7 +1674,7 @@ main .news-kind-back a:not(.btn) {
 .news-month-title {
   border-bottom: 2px solid var(--4diac-orange-soft);
   color: var(--4diac-orange-ultra-dark);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   margin: 0 0 0.4rem;
@@ -1703,10 +1703,11 @@ main .news-kind-rows a:not(.btn) {
 
 main .news-kind-rows a:not(.btn):is(:hover, :focus-visible) {
   background: var(--4diac-orange-tint);
+  color: var(--4diac-orange-ultra-dark);
 }
 
 .news-kind-rows time {
-  color: var(--4diac-gray);
+  color: var(--4diac-gray-dark-mid);
   flex: 0 0 4em;
   font-variant-numeric: tabular-nums;
 }
