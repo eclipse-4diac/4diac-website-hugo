@@ -14,7 +14,7 @@
 
 {{ with .Params.description }}
   <div class="news-summary news-summary-{{ $kind.key }}">
-    {{ if eq $kind.key "weekly" }}<p class="news-summary-label">This week</p>{{ end }}
+    {{ if eq $kind.key "weekly" }}<p class="news-summary-label">Highlights</p>{{ end }}
     {{ . | markdownify }}
   </div>
 {{ end }}
