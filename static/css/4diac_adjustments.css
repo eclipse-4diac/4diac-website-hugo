@@ -280,8 +280,8 @@ main a:not(.btn, .block-summary-item, .media-link, .sidebar *, .breadcrumb *):is
 
 .news-list .media-text {
   margin: 0;
-  color: var(--text);
-  font-size: var(--text-base);
+  color: var(--4diac-gray-dark-soft);
+  font-size: 1.5rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -1257,6 +1257,7 @@ main .event-group li > a:not(.btn):is(:hover, :focus-visible) {
   border-radius: 4px;
   color: var(--text-on-dark);
   font-size: var(--text-lg);
+  font-weight: 400;
   line-height: 1.5;
   margin: 0 0 calc(var(--space-lg) + var(--space-xs));
   padding: var(--space-sm) var(--space-md);
@@ -1272,11 +1273,19 @@ main .event-group li > a:not(.btn):is(:hover, :focus-visible) {
 
 .news-summary .news-summary-label {
   color: var(--text-on-dark);
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: normal;
   margin-bottom: 0.4rem;
-  text-transform: uppercase;
+  text-transform: none;
+}
+
+.weekly-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
 }
 
 /* Link to the New and Noteworthy page of a release */
@@ -1519,6 +1528,7 @@ main .news-nav a:not(.btn):is(:hover, :focus-visible) {
    -------------------------------------------------------------------------- */
 .news-list .news-entry {
   border-left-width: 4px;
+  background-color: var(--4diac-gray-ultra-tint);
 }
 
 .news-list .news-entry-weekly       { border-left-color: var(--4diac-blue-medium-2); }
@@ -1541,6 +1551,14 @@ main .news-nav a:not(.btn):is(:hover, :focus-visible) {
 
 .news-entry .media-text p + p {
   margin-top: 0.4rem;
+}
+
+.news-entry .weekly-period {
+    font-weight: 600;
+}
+
+.news-entry-meta time {
+    color: var(--4diac-gray-dark-soft);
 }
 
 /* "Latest" news group in the News mega menu (partials/news-latest.html) */

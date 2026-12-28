@@ -10,5 +10,10 @@
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Monday, Jan 2, 2006" }}</time>
   </p>
   <h4 class="media-heading">{{ .Title | safeHTML }}</h4>
-  <div class="media-text">{{ partial "teaser-text.html" (.Params.summary | default .Params.description | default (.Plain | htmlUnescape | replaceRE "{{[\\s\\S]*?}}" "" | truncate 300)) }}</div>
+  <div class="media-text">
+    {{ if eq $kind.key "weekly" }}
+      <span class="weekly-period">Highlights for {{ partial "weeklynews-period.html" . }}:</span>
+    {{ end }}
+    {{ partial "teaser-text.html" (.Params.summary | default .Params.description | default (.Plain | htmlUnescape | replaceRE "{{[\\s\\S]*?}}" "" | truncate 300)) }}
+  </div>
 </a>
