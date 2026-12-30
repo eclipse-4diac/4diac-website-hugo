@@ -1,0 +1,21 @@
+{{- $end := .Date -}}
+{{- $start := $end.AddDate 0 0 -7 -}}
+
+{{- with .Params.startdate -}}
+    {{- $start = time . -}}
+{{- end -}}
+
+{{- if ne $start.Year $end.Year -}}
+    {{- printf "%s – %s"
+        ($start.Format "Jan 2, 2006")
+        ($end.Format "Jan 2, 2006") -}}
+{{- else if ne $start.Month $end.Month -}}
+    {{- printf "%s – %s"
+        ($start.Format "Jan 2")
+        ($end.Format "Jan 2, 2006") -}}
+{{- else -}}
+    {{- printf "%s–%s, %s"
+        ($start.Format "Jan 2")
+        ($end.Format "2")
+        ($end.Format "2006") -}}
+{{- end -}}
